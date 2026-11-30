@@ -1,0 +1,5286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zerar o Edital · Técnico em Pesquisa</title>
+<meta name="description" content="Plano de estudos de 19 semanas para o cargo de Técnico em Pesquisa do IMESC — Concurso Unificado MA 2026.">
+<meta name="theme-color" content="#f5f1e8">
+<script>
+/* Aplica o tema antes do primeiro desenho para evitar o "flash" branco. */
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('zerar-edital-tema'); } catch (e) { /* sem armazenamento */ }
+  var dark = saved === 'dark' ||
+    (saved !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (dark) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', '#141713');
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Zerar o Edital — plano Técnico em Pesquisa (IMESC)
+   Paleta de papel, tinta e verde profundo.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f5f1e8;
+  --paper-deep: #efe8da;
+  --surface: #fffdf8;
+  --ink: #1e1c18;
+  --ink-2: #4b463d;
+  --muted: #776f61;
+  --line: #e3dccd;
+  --line-strong: #d6cdba;
+
+  --accent: #2c5a49;
+  --accent-solid: #2c5a49;
+  --accent-solid-hover: #204538;
+  --accent-ink: #204538;
+  --accent-soft: #e7efe8;
+  --accent-border: #bfd2c5;
+  --on-accent: #f7f2e6;
+
+  --on-ink: #f7f2e6;
+  --ink-hover: #35312a;
+  --gold: #a9792f;
+
+  --danger-solid: #8f3b30;
+  --danger-solid-hover: #762f26;
+  --danger-text: #8f3b30;
+  --on-danger: #fff7f3;
+
+  --tag-bg: #f2ece0;
+  --tag-ink: #6d6556;
+  --warn-bg: #fbf4e3;
+  --warn-border: #ecdfc3;
+  --warn-ink: #6a542c;
+  --info-bg: #eef3ef;
+  --info-border: #d6e2d8;
+  --info-ink: #2d5544;
+
+  --ok-soft-bg: #e9f1eb;
+  --ok-soft-ink: #2f6b52;
+  --low-soft-bg: #fbeee0;
+  --low-soft-ink: #97591e;
+  --mid-soft-bg: #f6efdc;
+  --mid-soft-ink: #866521;
+
+  --check-border: #b8b0a0;
+  --placeholder: #a49c8d;
+  --ring-track: #e0d7c6;
+  --bar-track: #eae3d5;
+  --seg-track: #e8e1d3;
+  --divider: #ece5d7;
+  --row-hover: #faf6ed;
+  --done-row-bg: #fcfaf4;
+  --today-border: #bdcec2;
+  --today-ring: rgba(44, 90, 73, .06);
+  --empty-bg: rgba(255, 253, 248, .55);
+  --dot-idle: #b8b0a0;
+  --dot-ok: #3f7d5e;
+  --switch-off: #dcd4c5;
+  --switch-knob: #fff;
+  --arrow: #bbb2a2;
+  --sq-border: #d7cfbf;
+  --sq-ink: #aca393;
+  --nav-hover: rgba(255, 253, 248, .65);
+  --shadow-xs: 0 1px 2px rgba(30, 28, 24, .04);
+
+  --rail-top: #f1ebde;
+  --selection: #e8dcc1;
+  --glass-bar: rgba(245, 241, 232, .94);
+  --glass-nav: rgba(250, 247, 240, .96);
+  --toast-bg: #25231e;
+  --toast-ink: #f7f2e6;
+  --backdrop: rgba(30, 28, 24, .42);
+
+  --danger-soft-bg: #fdf7f4;
+  --danger-soft-border: #e7d3cc;
+  --danger-heading: #73392f;
+  --danger-copy: #72544c;
+  --link-deco: #b9ccc0;
+
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow: 0 1px 2px rgba(30, 28, 24, .04), 0 14px 36px -26px rgba(30, 28, 24, .38);
+  --radius: 20px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #141713;
+  --paper-deep: #101210;
+  --surface: #1d211b;
+  --ink: #efe9db;
+  --ink-2: #c7bfae;
+  --muted: #948c7d;
+  --line: #30342b;
+  --line-strong: #454a3d;
+
+  --accent: #8fc5a8;
+  --accent-solid: #3c7557;
+  --accent-solid-hover: #326247;
+  --accent-ink: #b9dcc7;
+  --accent-soft: #22352a;
+  --accent-border: #4f735f;
+  --on-accent: #f5f1e7;
+
+  --on-ink: #171913;
+  --ink-hover: #ddd5c4;
+  --gold: #d8ac64;
+
+  --danger-solid: #9c4538;
+  --danger-solid-hover: #ad5142;
+  --danger-text: #e9a092;
+  --on-danger: #fff8f4;
+
+  --tag-bg: #282c23;
+  --tag-ink: #c0b8a7;
+  --warn-bg: #2e2819;
+  --warn-border: #4e4229;
+  --warn-ink: #e4cb93;
+  --info-bg: #1b2a21;
+  --info-border: #34503f;
+  --info-ink: #aad0bb;
+
+  --ok-soft-bg: #1c3226;
+  --ok-soft-ink: #a6d7bd;
+  --low-soft-bg: #352519;
+  --low-soft-ink: #eab580;
+  --mid-soft-bg: #322a19;
+  --mid-soft-ink: #e0c68d;
+
+  --check-border: #5b604f;
+  --placeholder: #7f796c;
+  --ring-track: #3a3e33;
+  --bar-track: #34382e;
+  --seg-track: #34382e;
+  --divider: #2c3027;
+  --row-hover: #242820;
+  --done-row-bg: #1f2921;
+  --today-border: #50745f;
+  --today-ring: rgba(143, 197, 168, .10);
+  --empty-bg: rgba(29, 33, 27, .55);
+  --dot-idle: #6f6a5c;
+  --dot-ok: #6cc194;
+  --switch-off: #454a3d;
+  --switch-knob: #f0eadc;
+  --arrow: #6f6a5d;
+  --sq-border: #4a4f41;
+  --sq-ink: #8c8474;
+  --nav-hover: rgba(255, 255, 255, .055);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .35);
+
+  --rail-top: #191d16;
+  --selection: #3a4d3f;
+  --glass-bar: rgba(20, 23, 19, .94);
+  --glass-nav: rgba(18, 21, 17, .96);
+  --toast-bg: #ece5d6;
+  --toast-ink: #191b16;
+  --backdrop: rgba(0, 0, 0, .62);
+
+  --danger-soft-bg: #2b1e1a;
+  --danger-soft-border: #4c342e;
+  --danger-heading: #e9b1a5;
+  --danger-copy: #cba99f;
+  --link-deco: #4d6a5b;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 18px 44px -26px rgba(0, 0, 0, .85);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+::selection { background: var(--selection); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1, h2, h3, h4, p { margin-top: 0; }
+
+.skip {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: top .2s;
+}
+.skip:focus { top: 12px; }
+
+.eyebrow {
+  display: block;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Estrutura ---------- */
+
+.shell {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 28px 22px 22px;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--rail-top) 0%, var(--paper) 62%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+
+.brand-text { display: grid; gap: 1px; min-width: 0; }
+.brand-text strong {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.15;
+}
+.brand-text small {
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav { display: grid; gap: 3px; }
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  transition: background .15s, color .15s;
+}
+
+.nav-btn svg { width: 18px; height: 18px; flex: none; }
+
+.nav-btn:hover { background: var(--nav-hover); color: var(--ink-2); }
+
+.nav-btn.active {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.nav-btn.active svg { color: var(--accent); }
+
+.rail-foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; }
+
+.ring-wrap { position: relative; width: 78px; height: 78px; }
+.ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-track, .ring-fill {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.ring-track { stroke: var(--ring-track); }
+.ring-fill {
+  stroke: var(--accent);
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: 163.36;
+  transition: stroke-dashoffset .6s ease;
+}
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.ring-label strong {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ring-label span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.rail-hours {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-align: center;
+}
+.rail-hours strong { color: var(--ink-2); font-weight: 600; }
+
+.rail-exam {
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.rail-exam strong {
+  display: block;
+  margin: 5px 0 1px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.rail-exam small { color: var(--muted); font-size: 10px; }
+
+.rail-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: .85;
+}
+
+.page { min-width: 0; display: flex; flex-direction: column; }
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 44px 48px 56px;
+}
+
+.page-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 48px 30px;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.mobilebar { display: none; }
+.bottomnav { display: none; }
+
+/* ---------- Cabeçalho das telas ---------- */
+
+.view-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 26px;
+}
+
+.view-head h1 {
+  margin: 7px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 43px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+}
+.view-head h1 .h1-sub {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: .42em;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.head-sub {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.head-actions { margin-top: 7px; }
+.today-title { min-width: 0; }
+.day-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.day-controls .eyebrow { white-space: nowrap; }
+.date-short { display: none; }
+.day-controls .icon-btn { width: 29px; height: 29px; border-radius: 8px; }
+.day-controls .icon-btn svg { width: 14px; height: 14px; }
+
+/* ---------- Calendário da semana no topo ---------- */
+
+.week-meter {
+  flex: none;
+  padding: 12px 14px 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.week-meter .eyebrow { font-size: 8.5px; }
+.week-meter-dots {
+  display: flex;
+  gap: 5px;
+  margin: 8px 0 7px;
+}
+.meter-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.meter-dot:hover { border-color: var(--accent); }
+.meter-dot.partial { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-ink); }
+.meter-dot.done { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); }
+.meter-dot.selected { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
+.week-meter small { color: var(--muted); font-size: 10px; }
+
+/* ---------- Citação ---------- */
+
+.quote {
+  position: relative;
+  margin: 0 0 24px;
+  padding: 29px 34px 25px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 104px;
+  line-height: 1;
+  opacity: .16;
+  pointer-events: none;
+}
+.quote blockquote {
+  position: relative;
+  max-width: 64ch;
+  margin: 0;
+  padding-right: 70px;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.1vw, 23px);
+  font-weight: 400;
+  letter-spacing: -.012em;
+  line-height: 1.46;
+}
+.quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.quote figcaption::before {
+  content: "";
+  align-self: center;
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+}
+.quote-source {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.quote-next {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.quote-next:hover { color: var(--accent); }
+
+/* ---------- Botões ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn-ink { background: var(--ink); color: var(--on-ink); }
+.btn-ink:hover { background: var(--ink-hover); }
+.btn-accent { background: var(--accent-solid); color: var(--on-accent); }
+.btn-accent:hover { background: var(--accent-solid-hover); }
+.btn-line { background: var(--surface); border-color: var(--line-strong); color: var(--ink-2); }
+.btn-line:hover { border-color: var(--ink-2); color: var(--ink); }
+.btn-ghost {
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+  padding: 8px 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.btn-ghost:hover { color: var(--ink); }
+.btn-danger { background: var(--danger-solid); color: var(--on-danger); }
+.btn-danger:hover { background: var(--danger-solid-hover); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: border-color .15s, color .15s;
+}
+.icon-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn[disabled] { opacity: .35; cursor: not-allowed; }
+.icon-btn[disabled]:hover { border-color: var(--line-strong); color: var(--ink-2); }
+
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--link-deco);
+}
+
+/* ---------- Tema claro / noturno ---------- */
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.theme-btn svg { width: 14px; height: 14px; flex: none; }
+.theme-btn--mini { width: 34px; height: 34px; padding: 0; border-radius: 9px; }
+.theme-btn--mini .theme-btn-label { display: none; }
+
+/* ---------- Sessão do dia ---------- */
+
+.session {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.session-stripe { height: 3px; background: var(--c, var(--accent)); }
+.session-body { padding: 28px 32px 30px; }
+
+.session-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.subject-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.subject-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, var(--accent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--accent)) 14%, transparent);
+}
+.subject-area { color: var(--muted); font-weight: 500; letter-spacing: .05em; }
+.subject-area::before { content: "·"; margin-right: 8px; color: var(--line-strong); }
+
+.status-pill {
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.status-pill.is-done {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+.session h2 {
+  margin: 15px 0 9px;
+  font-family: var(--serif);
+  font-size: clamp(27px, 3.4vw, 35px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.14;
+}
+.session-objective {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 17px 0 21px; }
+.tag {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--tag-bg);
+  color: var(--tag-ink);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.session-note {
+  display: flex;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 11px 13px;
+  border: 1px solid var(--warn-border);
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.session-note svg { flex: none; width: 15px; height: 15px; margin-top: 2px; }
+
+.blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  transition: background .2s, border-color .2s;
+}
+.block.is-done { background: var(--accent-soft); border-color: var(--accent-border); }
+
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.block-kicker {
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.block-kicker strong { color: var(--ink-2); font-weight: 600; }
+.block-time {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.focus-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.focus-list li {
+  display: grid;
+  grid-template-columns: 21px 1fr;
+  gap: 9px;
+  align-items: start;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.focus-num {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 9px 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.q-copy {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.quiz-label {
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stepper { display: flex; align-items: center; gap: 2px; }
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1;
+}
+.stepper button:hover { border-color: var(--ink-2); }
+.stepper strong {
+  min-width: 53px;
+  color: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+}
+.stepper small { color: var(--muted); font-size: 10px; font-weight: 400; }
+.acc {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--ok-soft-bg);
+  color: var(--ok-soft-ink);
+  font-size: 9.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.acc.low { background: var(--low-soft-bg); color: var(--low-soft-ink); }
+.acc.mid { background: var(--mid-soft-bg); color: var(--mid-soft-ink); }
+
+.block-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+
+.btn-check {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 8px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn-check:hover { border-color: var(--accent); color: var(--accent-ink); }
+.check-box {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--check-border);
+  border-radius: 4px;
+  color: transparent;
+  font-size: 10px;
+  line-height: 1;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.btn-check.is-on { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); }
+.btn-check.is-on .check-box { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent-solid); }
+
+.btn-focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  min-height: 39px;
+}
+.btn-focus:hover { color: var(--accent-ink); border-color: var(--accent-border); }
+.btn-focus svg { width: 13px; height: 13px; }
+
+.session-complete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 15px;
+  border: 1px solid var(--accent-border);
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 12.5px;
+}
+.session-complete svg { flex: none; width: 17px; height: 17px; }
+.session-complete strong { font-weight: 600; }
+.session-complete span { color: var(--accent-ink); }
+
+.notes {
+  display: grid;
+  gap: 7px;
+  margin-top: 24px;
+  padding-top: 19px;
+  border-top: 1px dashed var(--line-strong);
+}
+.notes-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.notes label {
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.save-hint { color: var(--muted); font-size: 9.5px; }
+.notes textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.notes textarea::placeholder { color: var(--placeholder); }
+.notes textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+
+.method { margin-top: 18px; }
+.method summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+.method summary::-webkit-details-marker { display: none; }
+.method summary::before { content: "+"; font-size: 13px; color: var(--gold); }
+.method[open] summary::before { content: "\2212"; }
+.method ol {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.method li + li { margin-top: 6px; }
+
+/* ---------- Dia de descanso / fora do plano ---------- */
+
+.rest-card {
+  padding: 38px 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.rest-card h2 {
+  margin: 10px 0 8px;
+  font-family: var(--serif);
+  font-size: 31px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.rest-card > p { max-width: 60ch; color: var(--ink-2); font-size: 14px; }
+.next-session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.next-session .ns-info { flex: 1; min-width: 190px; }
+.next-session .eyebrow { font-size: 8.5px; }
+.next-session strong { display: block; margin-top: 3px; font-family: var(--serif); font-size: 18px; font-weight: 500; }
+.next-session small { color: var(--muted); font-size: 11px; }
+.rest-review-hint { font-size: 12.5px; color: var(--muted); }
+.rest-review-hint .link-btn { display: inline; padding: 0; font-size: inherit; }
+
+/* ---------- Semana ---------- */
+
+.week-head-right { display: flex; align-items: center; gap: 6px; flex: none; }
+
+.week-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-bottom: 16px;
+  padding: 14px 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.week-segments { display: flex; flex: 1; gap: 5px; min-width: 170px; }
+.week-seg {
+  height: 6px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--seg-track);
+}
+.week-seg.done { background: var(--accent); }
+.week-seg.partial { background: linear-gradient(90deg, var(--accent) 50%, var(--seg-track) 50%); }
+.week-summary-text { color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
+.week-summary-text strong { font-weight: 600; }
+.week-summary-text span { color: var(--muted); }
+
+.week-list { display: grid; gap: 9px; }
+
+.week-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color .15s, box-shadow .15s;
+}
+.week-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--c, var(--accent));
+}
+.week-row:hover { border-color: var(--line-strong); }
+.week-row.is-today {
+  border-color: var(--today-border);
+  box-shadow: 0 0 0 3px var(--today-ring);
+}
+.week-row.is-done { background: var(--done-row-bg); }
+
+.row-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.when { flex: none; width: 58px; }
+.when strong {
+  display: block;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.when span {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.row-info { min-width: 0; }
+.subject-mini {
+  display: block;
+  color: var(--c, var(--accent));
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.row-info h3,
+.row-title {
+  display: block;
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+.today-flag {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+.week-row .toggles { display: flex; gap: 5px; flex: none; }
+.toggle {
+  min-width: 60px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.toggle:hover { border-color: var(--accent); color: var(--accent-ink); }
+.toggle.on { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); }
+.quiz-chip {
+  flex: none;
+  width: 50px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.week-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* ---------- Trilha ---------- */
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 24px; }
+.chip {
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.chip:hover { border-color: var(--ink-2); }
+.chip.active { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.chip small { margin-left: 4px; opacity: .6; font-size: 10px; }
+
+.subject-card {
+  margin-bottom: 15px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.subject-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.subject-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.subject-progress { display: flex; align-items: center; gap: 10px; flex: none; }
+.mini-bar { width: 110px; height: 5px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
+.mini-bar span { display: block; height: 100%; border-radius: 999px; background: var(--c, var(--accent)); transition: width .5s; }
+.subject-progress small { color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.trail-list { margin: 0; padding: 0; list-style: none; }
+.trail-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 11px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--divider);
+  background: none;
+  color: inherit;
+  text-align: left;
+  transition: background .12s;
+}
+.trail-row:last-child { border-bottom: 0; }
+.trail-row:hover { background: var(--row-hover); }
+.trail-week {
+  flex: none;
+  width: 26px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.trail-info { flex: 1; min-width: 0; }
+.trail-title {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.trail-sub {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trail-status { display: flex; gap: 3px; flex: none; }
+.sq {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--sq-border);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--sq-ink);
+  font-size: 7.5px;
+  font-weight: 700;
+}
+.sq.on { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); }
+.trail-arrow { flex: none; color: var(--arrow); font-size: 14px; }
+.trail-count-note { margin: 6px 0 24px; color: var(--muted); font-size: 11.5px; }
+
+/* ---------- Revisões ---------- */
+
+.stats-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0 26px; }
+.stat {
+  min-width: 108px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.stat strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.stat span {
+  color: var(--muted);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.stat.hot strong { color: var(--gold); }
+
+.review-group { margin-bottom: 30px; }
+.review-group > h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.review-group > p.group-sub { margin: 0 0 13px; color: var(--muted); font-size: 11.5px; }
+.review-list { display: grid; gap: 8px; }
+.review-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.review-row.overdue { border-left: 3px solid var(--gold); }
+.review-when { flex: none; width: 82px; }
+.review-when strong { display: block; color: var(--ink-2); font-size: 11px; font-weight: 600; }
+.review-when span { color: var(--muted); font-size: 10px; }
+.review-main { flex: 1; min-width: 170px; }
+.review-main .subject-mini { font-size: 8.5px; }
+.review-main strong { display: block; margin-top: 1px; font-size: 13px; font-weight: 500; line-height: 1.35; }
+.review-main small { color: var(--muted); font-size: 10px; }
+.review-actions { flex: none; display: flex; gap: 6px; }
+.btn-sm {
+  padding: 7px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.btn-sm:hover { border-color: var(--accent); color: var(--accent-ink); }
+.btn-sm.done { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); }
+
+.empty {
+  padding: 26px 22px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--empty-bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+.empty strong { display: block; margin-bottom: 4px; color: var(--ink-2); font-family: var(--serif); font-size: 18px; font-weight: 500; }
+
+details.history { margin-top: 4px; }
+details.history summary {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+details.history .review-list { margin-top: 11px; }
+
+.sim-list { display: grid; gap: 8px; }
+.sim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+}
+.sim-date { flex: none; width: 78px; color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.sim-main { flex: 1; min-width: 170px; }
+.sim-main strong { display: block; font-size: 12.5px; font-weight: 500; }
+.sim-main small { color: var(--muted); font-size: 10px; }
+.sim-status { font-size: 9.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sim-status.ok { color: var(--accent); }
+
+/* ---------- Backup ---------- */
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 15px; margin-bottom: 15px; }
+.card {
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 5px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.card > p { margin: 0 0 15px; color: var(--ink-2); font-size: 12.5px; line-height: 1.55; }
+.card > p:last-child { margin-bottom: 0; }
+.card.wide { margin-bottom: 15px; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+.card-head h2 { margin: 0; }
+
+.status-line { display: flex; align-items: center; gap: 7px; color: var(--ink-2); font-size: 11.5px; }
+.status-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot-idle); }
+.status-dot.ok { background: var(--dot-ok); }
+.status-dot.pending { background: var(--gold); }
+.status-dot.error { background: var(--danger-solid); }
+
+.kv { display: grid; gap: 0; margin: 14px 0 16px; }
+.kv > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--divider);
+  font-size: 11px;
+}
+.kv > div:last-child { border-bottom: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; color: var(--ink-2); text-align: right; word-break: break-word; }
+.kv dd code { font-size: 10px; }
+
+.alert {
+  display: flex;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--info-border);
+  border-radius: 10px;
+  background: var(--info-bg);
+  color: var(--info-ink);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.alert + .alert { margin-top: 8px; }
+.alert.warn { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-ink); }
+.alert svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.holiday-alert { margin: 0 0 15px; }
+
+.credentials {
+  margin: 13px 0;
+  padding: 13px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 11px;
+  background: var(--paper);
+}
+.credentials .eyebrow { font-size: 8px; margin-bottom: 8px; }
+.cred-row { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+.cred-row span { flex: none; width: 38px; color: var(--muted); font-size: 9.5px; }
+.cred-row code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 9.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cred-row button {
+  flex: none;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 9px;
+}
+.cred-row button:hover { color: var(--ink); border-color: var(--line-strong); }
+
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.toggle-switch input {
+  position: relative;
+  width: 36px;
+  height: 21px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--switch-off);
+  appearance: none;
+  cursor: pointer;
+  transition: background .2s;
+}
+.toggle-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--switch-knob);
+  transition: transform .2s;
+}
+.toggle-switch input:checked { background: var(--accent-solid); }
+.toggle-switch input:checked::after { transform: translateX(15px); }
+
+.field { display: grid; gap: 5px; margin-bottom: 10px; }
+.field label {
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.field input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 12px;
+}
+.field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.form-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0 9px; }
+
+.card.danger-card { border-color: var(--danger-soft-border); background: var(--danger-soft-bg); }
+.card.danger-card h2 { color: var(--danger-heading); }
+.card.danger-card > p { color: var(--danger-copy); }
+
+.howto { border-top: 1px dashed var(--line-strong); padding-top: 14px; margin-top: 16px; }
+.howto summary {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.howto ul { margin: 11px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 11.5px; line-height: 1.6; }
+.howto li + li { margin-top: 4px; }
+
+.sync-msg { margin-top: 10px; color: var(--muted); font-size: 10.5px; }
+.sync-msg.error { color: var(--danger-text); }
+
+/* ---------- Diálogo e aviso ---------- */
+
+.dialog {
+  max-width: min(450px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(3px); }
+.dialog-panel {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .28);
+}
+.dialog-panel h2 {
+  margin: 6px 0 8px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+.dialog-panel p { margin: 0 0 20px; color: var(--ink-2); font-size: 12.5px; line-height: 1.6; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 7px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 90;
+  max-width: calc(100vw - 32px);
+  padding: 10px 17px;
+  border-radius: 9px;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity .25s, transform .25s, bottom .25s;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .22);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { background: var(--danger-solid); color: var(--on-danger); }
+body.has-dock .toast { bottom: 104px; }
+
+/* ---------- Cronômetro ---------- */
+
+.focus-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(550px, calc(100vw - 28px));
+  padding: 10px 12px 10px 17px;
+  border-radius: 14px;
+  background: #211f1a;
+  color: #f6f1e5;
+  transform: translateX(-50%);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .09);
+  animation: dock-in .24s ease;
+}
+.focus-dock[hidden] { display: none; }
+@keyframes dock-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.fd-info { min-width: 0; }
+.fd-eyebrow {
+  display: block;
+  color: #ada492;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.fd-info strong {
+  display: block;
+  max-width: 230px;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-time {
+  margin-left: auto;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  line-height: 1;
+}
+.fd-time.is-done { color: #e4b96a; }
+.fd-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: #f6f1e5;
+  font-size: 14px;
+  line-height: 1;
+}
+.fd-btn svg { width: 14px; height: 14px; }
+.fd-btn:hover { background: rgba(255, 255, 255, .15); }
+.fd-close { border: 0; background: none; color: #ada492; font-size: 18px; }
+.fd-close:hover { background: none; color: #fff; }
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1080px) {
+  .main { padding-left: 34px; padding-right: 34px; }
+  .page-foot { padding-left: 34px; padding-right: 34px; }
+}
+
+@media (max-width: 900px) {
+  .shell { display: block; }
+  .rail { display: none; }
+  .mobilebar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--glass-bar);
+    backdrop-filter: blur(12px);
+  }
+  .brand--mini { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+  .brand--mini .brand-mark { width: 28px; height: 28px; border-radius: 8px; font-size: 15px; }
+  .brand--mini strong { font-family: var(--serif); font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+  .mobile-count {
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .main { padding: 24px 17px 96px; }
+  .page-foot { display: none; }
+
+  .bottomnav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--glass-nav);
+    backdrop-filter: blur(12px);
+  }
+  .bottomnav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .bottomnav button svg { width: 19px; height: 19px; }
+  .bottomnav button.active { color: var(--ink); }
+  .bottomnav button.active svg { color: var(--accent); }
+
+  .view-head { display: block; margin-bottom: 18px; }
+  .view-head h1 { margin-top: 6px; font-size: 33px; }
+  .head-sub { font-size: 11.5px; }
+  .day-controls { justify-content: space-between; }
+  .day-controls .eyebrow { flex: 1; font-size: 9.5px; letter-spacing: .08em; text-align: center; }
+  .date-full { display: none; }
+  .date-short { display: inline; }
+  .subject-area::before { content: none; }
+  .week-meter { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 14px; padding: 9px 11px; }
+  .week-meter .eyebrow { display: none; }
+  .week-meter-dots { margin: 0; }
+  .week-meter small { text-align: right; }
+
+  .quote { padding: 21px 19px 19px; margin-bottom: 17px; }
+  .quote blockquote { padding-right: 0; font-size: 18.5px; line-height: 1.5; }
+  .quote::before { font-size: 86px; top: -8px; }
+  .quote-next { position: static; display: inline-block; margin-top: 11px; padding: 0; }
+
+  .session-body { padding: 20px 18px 22px; }
+  .session h2 { margin-top: 13px; font-size: 26px; }
+  .session-objective { font-size: 13px; }
+  .tags { margin: 14px 0 17px; }
+  .blocks { grid-template-columns: 1fr; gap: 12px; }
+  .block { padding: 16px; }
+  .session-note { font-size: 12px; }
+  .notes textarea { font-size: 16px; min-height: 92px; }
+  .session-complete { align-items: flex-start; }
+
+  .rest-card { padding: 25px 20px; }
+  .rest-card h2 { font-size: 26px; }
+
+  .week-head-right { width: 100%; justify-content: flex-end; margin-top: 10px; }
+  .week-summary { padding: 12px 13px; gap: 10px; }
+  .week-segments { min-width: 120px; }
+  .week-row { flex-wrap: wrap; gap: 8px 10px; padding: 11px 12px 11px 15px; }
+  .week-row > .icon-btn { display: none; }
+  .quiz-chip.is-empty { display: none; }
+  .row-main { flex-basis: 100%; }
+  .week-row .toggles { margin-left: auto; }
+  .toggle { min-width: 56px; }
+  .quiz-chip { width: 44px; }
+
+  .subject-head { padding: 15px 15px; }
+  .subject-head h2 { font-size: 19px; }
+  .mini-bar { width: 76px; }
+  .trail-row { gap: 9px; padding: 10px 14px; }
+  .trail-sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+
+  .stats-row { gap: 7px; }
+  .stat { flex: 1 1 40%; min-width: 0; padding: 9px 12px; }
+  .stat strong { font-size: 20px; }
+  .review-row { gap: 6px 10px; }
+  .review-when { width: auto; min-width: 72px; }
+  .review-main { flex-basis: calc(100% - 100px); }
+  .review-actions { margin-left: 82px; }
+  .sim-date { width: auto; min-width: 70px; }
+
+  .grid-2 { grid-template-columns: 1fr; }
+  .card { padding: 19px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .dialog-panel { padding: 21px; }
+
+  .toast { bottom: 78px; }
+  body.has-dock .toast { bottom: 158px; }
+  .focus-dock { bottom: 72px; gap: 9px; padding: 9px 10px 9px 14px; }
+  .fd-info strong { max-width: 130px; }
+  .fd-time { font-size: 21px; }
+  .fd-btn { width: 29px; height: 29px; }
+}
+
+@media (max-width: 390px) {
+  .fd-info strong { max-width: 88px; }
+  .fd-eyebrow { display: none; }
+  .week-meter-dots { gap: 4px; }
+  .meter-dot { width: 25px; height: 25px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Pular para o conteúdo</a>
+
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#hoje" data-action="nav" data-view="hoje" aria-label="Zerar o Edital — início">
+      <span class="brand-mark">Z</span>
+      <span class="brand-text">
+        <strong>Zerar o Edital</strong>
+        <small>Técnico em Pesquisa · IMESC</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="railNav" aria-label="Seções do plano"></nav>
+
+    <div class="rail-foot">
+      <button class="theme-btn" type="button" data-action="theme-toggle" aria-pressed="false">
+        <span class="theme-btn-icon"></span><span class="theme-btn-label">Modo noturno</span>
+      </button>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="ring-track" cx="32" cy="32" r="26"></circle>
+          <circle class="ring-fill" id="ringFill" cx="32" cy="32" r="26"></circle>
+        </svg>
+        <div class="ring-label"><strong id="ringPct">0%</strong><span>do plano</span></div>
+      </div>
+      <p class="rail-hours"><strong id="railHours">0 h</strong> registradas</p>
+      <div class="rail-exam">
+        <span class="eyebrow">Prova · 04 abr 2027</span>
+        <strong data-countdown>—</strong>
+        <small>para a prova</small>
+      </div>
+      <p class="rail-note">Salvo automaticamente neste navegador.</p>
+    </div>
+  </aside>
+
+  <div class="page">
+    <header class="mobilebar">
+      <a class="brand brand--mini" href="#hoje" data-action="nav" data-view="hoje">
+        <span class="brand-mark">Z</span><strong>Zerar o Edital</strong>
+      </a>
+      <span class="mobile-count" data-countdown>—</span>
+      <button class="theme-btn theme-btn--mini" type="button" data-action="theme-toggle" aria-pressed="false" aria-label="Modo noturno">
+        <span class="theme-btn-icon"></span>
+      </button>
+    </header>
+
+    <main id="app" class="main" tabindex="-1"></main>
+
+    <footer class="page-foot">
+      <span>Plano baseado no Anexo V do Edital nº 01/2026 — FCC/SEAD-MA.</span>
+      <span>Uma coisa por vez.</span>
+    </footer>
+  </div>
+</div>
+
+<nav class="bottomnav" id="bottomNav" aria-label="Seções do plano"></nav>
+
+<div id="focusDock" class="focus-dock" hidden>
+  <div class="fd-info">
+    <span class="fd-eyebrow">Modo foco</span>
+    <strong id="fdLabel">Aula</strong>
+  </div>
+  <div class="fd-time" id="fdTime">60:00</div>
+  <button class="fd-btn" id="fdToggle" data-action="timer-toggle" aria-label="Iniciar cronômetro"></button>
+  <button class="fd-btn" data-action="timer-reset" aria-label="Reiniciar cronômetro">↺</button>
+  <button class="fd-btn fd-close" data-action="timer-close" aria-label="Fechar cronômetro">×</button>
+</div>
+
+<dialog id="dialog" class="dialog">
+  <form method="dialog" class="dialog-panel">
+    <span class="eyebrow">Confirmação</span>
+    <h2 id="dlgTitle">Título</h2>
+    <p id="dlgBody"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" value="cancel">Cancelar</button>
+      <button class="btn btn-ink" id="dlgConfirm" value="ok">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script>
+/* ============================================================
+   ZERAR O EDITAL — Técnico em Pesquisa (IMESC/SEAD-MA)
+   Base: Edital nº 01/2026, Anexo V, cargo 34.
+   Um conteúdo por matéria por semana · 19 semanas.
+   ============================================================ */
+
+window.PLAN_DATA = {
+  meta: {
+    app: "zerar-edital",
+    version: 1,
+    concurso: "Concurso Unificado MA 2026",
+    cargo: "Técnico em Pesquisa — IMESC",
+    codigo: "34",
+    banca: "Fundação Carlos Chagas (FCC)",
+    prova: "2027-04-04",
+    inicio: "2026-11-23",
+    fim: "2027-04-02",
+    totalSemanas: 19,
+    notaMinima: "6,00",
+    estrutura: "20 questões de Conhecimentos Gerais (peso 1) + 30 questões de Conhecimentos Específicos (peso 2)",
+    editalUrl: "https://www.concursosfcc.com.br/concursos/seadm226/index.html"
+  },
+
+  subjects: [
+    {
+      id: "mat",
+      nome: "Matemática e Raciocínio Lógico",
+      curto: "Matemática",
+      dia: "seg",
+      diaNome: "Segunda",
+      area: "Conhecimentos Gerais",
+      cor: "#a46b2a",
+      descricao: "Proporção, porcentagem, estatística básica e raciocínio lógico."
+    },
+    {
+      id: "ghm",
+      nome: "Geografia e História do Maranhão",
+      curto: "Maranhão",
+      dia: "ter",
+      diaNome: "Terça",
+      area: "Conhecimentos Gerais",
+      cor: "#a0523b",
+      descricao: "Território, população, economia, história e cultura maranhense."
+    },
+    {
+      id: "por",
+      nome: "Língua Portuguesa",
+      curto: "Português",
+      dia: "qua",
+      diaNome: "Quarta",
+      area: "Conhecimentos Gerais",
+      cor: "#3d6384",
+      descricao: "Interpretação, gramática, pontuação e redação oficial."
+    },
+    {
+      id: "inf",
+      nome: "Noções de Informática",
+      curto: "Informática",
+      dia: "qui",
+      diaNome: "Quinta",
+      area: "Conhecimentos Gerais",
+      cor: "#635a86",
+      descricao: "Windows, Office, internet, segurança, IA, LGPD e governo digital."
+    },
+    {
+      id: "esp",
+      nome: "Conhecimentos Específicos",
+      curto: "Específicas",
+      dia: "sex",
+      diaNome: "Sexta",
+      area: "Conhecimentos Específicos · peso 2",
+      cor: "#2f6b52",
+      descricao: "Pesquisa, coleta de dados, estatística, indicadores e realidade do Maranhão."
+    }
+  ],
+
+  weeks: [
+    /* ---------------------------------------------------------
+       SEMANA 01
+       --------------------------------------------------------- */
+    {
+      n: 1,
+      start: "2026-11-23",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Razão e proporção",
+          objective: "Traduzir a relação entre grandezas em razões e proporções e resolver problemas de escala, velocidade e densidade.",
+          edital: ["Razões e proporções", "Números e grandezas proporcionais"],
+          focus: [
+            "Razão como quociente entre duas grandezas",
+            "Proporção e propriedade fundamental dos meios e extremos",
+            "Grandezas diretamente proporcionais e problemas com escala"
+          ],
+          questions: 20,
+          note: "Você já estudou este conteúdo na segunda-feira. Use as questões para fechar o tópico."
+        },
+        ter: {
+          subject: "ghm",
+          title: "Formação territorial, limites e regionalização",
+          objective: "Localizar o Maranhão no Brasil e entender como seu território foi ocupado e dividido.",
+          edital: ["Formação territorial e ocupação do espaço maranhense", "Localização, limites, divisão político-administrativa e regionalização"],
+          focus: [
+            "Limites estaduais e posição do Maranhão no Nordeste e na Amazônia Legal",
+            "Mesorregiões e regionalizações do estado",
+            "Ocupação histórica do território: do litoral ao interior"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Compreensão e interpretação de textos",
+          objective: "Identificar tese, argumentos e inferências sem confundir o que o texto diz com o que você acha.",
+          edital: ["Compreensão e interpretação de textos de gêneros variados"],
+          focus: [
+            "Ideia central, tema e tese",
+            "Inferência autorizada pelo texto × extrapolação",
+            "Propósito, público-alvo e tom do texto"
+          ],
+          questions: 20
+        },
+        qui: {
+          subject: "inf",
+          title: "Hardware, software e dispositivos",
+          objective: "Diferenciar hardware e software e reconhecer dispositivos de entrada, saída e armazenamento.",
+          edital: ["Conceitos básicos de hardware e software", "Dispositivos de entrada, saída e armazenamento"],
+          focus: [
+            "CPU, memória RAM, armazenamento e placa-mãe",
+            "Periféricos de entrada, saída e entrada/saída",
+            "Unidades de medida e tipos de armazenamento"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Pesquisa científica e pesquisa social",
+          objective: "Diferenciar pesquisa científica e pesquisa social, seus tipos e suas fontes de informação.",
+          edital: ["Conceitos básicos de pesquisa científica e pesquisa social", "Tipos de pesquisa e fontes de informação"],
+          focus: [
+            "Pesquisa quantitativa, qualitativa e mista",
+            "Pesquisa exploratória, descritiva e explicativa",
+            "Fontes primárias e secundárias"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 02
+       --------------------------------------------------------- */
+    {
+      n: 2,
+      start: "2026-11-30",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Divisão proporcional e regra de três",
+          objective: "Dividir valores em partes proporcionais e montar regra de três simples sem errar a relação entre as grandezas.",
+          edital: ["Divisão em partes proporcionais", "Regra de três simples"],
+          focus: [
+            "Partes diretamente e inversamente proporcionais",
+            "Constante de proporcionalidade",
+            "Regra de três simples: montagem e conferência da unidade"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Relevo, clima, solos e biomas",
+          objective: "Relacionar relevo, clima, solos e vegetação às paisagens maranhenses.",
+          edital: ["Aspectos físicos e naturais: relevo, clima, solos, vegetação, biomas e domínios de transição"],
+          focus: [
+            "Planaltos, baixadas e a depressão do Meio Norte",
+            "Clima tropical e influência da Zona de Convergência Intertropical",
+            "Cerrado, Amazônia, Caatinga e áreas de transição"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Denotação, conotação e sinonímia",
+          objective: "Distinguir sentido literal e figurado e escolher sinônimos e antônimos adequados ao contexto.",
+          edital: ["Denotação e conotação", "Sinonímia e antonímia"],
+          focus: [
+            "Sentido denotativo e conotativo",
+            "Sinônimos, antônimos e contexto de uso",
+            "Palavras que mudam de sentido conforme a frase"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "Windows e gerenciamento de arquivos",
+          objective: "Operar o ambiente Windows e organizar arquivos, pastas e permissões.",
+          edital: ["Sistemas operacionais (ambiente Windows)", "Gerenciamento de arquivos e pastas"],
+          focus: [
+            "Área de trabalho, barra de tarefas e configurações",
+            "Explorer, extensões e atalhos",
+            "Copiar, mover, renomear, excluir e restaurar"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Etapas da pesquisa",
+          objective: "Descrever o fluxo de uma pesquisa, do problema à apresentação dos resultados.",
+          edital: ["Etapas de uma pesquisa: planejamento, coleta, organização e apresentação de dados"],
+          focus: [
+            "Problema, hipótese e objetivos",
+            "Planejamento e escolha dos instrumentos",
+            "Coleta, organização, análise e relatório"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 03
+       --------------------------------------------------------- */
+    {
+      n: 3,
+      start: "2026-12-07",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Porcentagem, acréscimos e descontos",
+          objective: "Resolver porcentagem, aumentos e descontos, inclusive variações sucessivas.",
+          edital: ["Porcentagem", "Problemas com cálculos de porcentagem, acréscimos e descontos"],
+          focus: [
+            "Porcentagem como fração e como decimal",
+            "Fator de multiplicação para aumento e desconto",
+            "Variações sucessivas e variação percentual"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Hidrografia, litoral e ecossistemas costeiros",
+          objective: "Conhecer as bacias hidrográficas, o litoral e os ecossistemas costeiros do Maranhão.",
+          edital: ["Hidrografia e principais bacias hidrográficas", "Litoral maranhense, ecossistemas costeiros e recursos naturais"],
+          focus: [
+            "Bacias do Parnaíba, Itapecuru, Mearim, Pindaré e Gurupi",
+            "Golfão Maranhense e ilhas",
+            "Manguezais, restingas e recursos pesqueiros"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Ortografia e acentuação",
+          objective: "Aplicar as regras de ortografia e acentuação gráfica nas questões de prova.",
+          edital: ["Ortografia e acentuação"],
+          focus: [
+            "Regras de acentuação: oxítonas, paroxítonas e proparoxítonas",
+            "Hífen e casos especiais",
+            "Grafias frequentes e parônimos"
+          ],
+          questions: 20
+        },
+        qui: {
+          subject: "inf",
+          title: "Softwares utilitários e nuvem",
+          objective: "Reconhecer utilitários e serviços de armazenamento e compartilhamento em nuvem.",
+          edital: ["Softwares utilitários", "Armazenamento e compartilhamento de arquivos em rede e na nuvem"],
+          focus: [
+            "Compactadores, leitores e ferramentas de sistema",
+            "OneDrive, Google Drive e Dropbox",
+            "Compartilhamento, permissões e backup"
+          ],
+          questions: 15
+        },
+        sex: {
+          subject: "esp",
+          title: "Ética na pesquisa e trabalho de campo",
+          objective: "Aplicar princípios éticos na coleta e organizar o trabalho de campo.",
+          edital: ["Noções de ética na coleta e utilização de dados", "Trabalho de campo e levantamento de informações"],
+          focus: [
+            "Consentimento, sigilo e integridade dos dados",
+            "Roteiro de campo e registro de informações",
+            "Postura do pesquisador e imprevistos"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 04
+       --------------------------------------------------------- */
+    {
+      n: 4,
+      start: "2026-12-14",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Números inteiros e racionais",
+          objective: "Operar com inteiros e racionais e resolver expressões numéricas respeitando a ordem das operações.",
+          edital: ["Números inteiros e racionais: operações", "Expressões numéricas"],
+          focus: [
+            "Regra de sinais na adição, subtração, multiplicação e divisão",
+            "Frações, decimais e potenciação",
+            "Ordem das operações e uso de parênteses"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "População, urbanização e rede urbana",
+          objective: "Interpretar a distribuição da população e a rede urbana maranhense.",
+          edital: ["População, dinâmica demográfica, migrações, urbanização e rede urbana"],
+          focus: [
+            "Densidade demográfica e distribuição pelo território",
+            "Migrações e urbanização",
+            "São Luís, Imperatriz e as cidades médias"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Crase",
+          objective: "Decidir quando a crase é obrigatória, facultativa ou proibida.",
+          edital: ["Emprego do sinal indicativo de crase"],
+          focus: [
+            "Crase antes de substantivo feminino",
+            "Casos especiais: nomes de lugares, pronomes e expressões",
+            "Teste prático: trocar por 'para a'"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "Word: edição e formatação de textos",
+          objective: "Formatar textos, tabelas e estilos no Word e no Google Docs.",
+          edital: ["Ferramentas de produtividade: edição de textos (Microsoft Office e Google Workspace)"],
+          focus: [
+            "Formatação de fonte, parágrafo e página",
+            "Estilos, sumário e revisão",
+            "Tabelas, imagens e exportação em PDF"
+          ],
+          questions: 15
+        },
+        sex: {
+          subject: "esp",
+          title: "Questionários e formulários",
+          objective: "Elaborar e aplicar questionários e formulários adequados ao objetivo da pesquisa.",
+          edital: ["Aplicação de questionários e formulários"],
+          focus: [
+            "Perguntas abertas, fechadas e escalas",
+            "Pré-teste e ajuste do instrumento",
+            "Aplicação presencial e remota"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 05
+       --------------------------------------------------------- */
+    {
+      n: 5,
+      start: "2026-12-21",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Múltiplos, divisores, MDC e MMC",
+          objective: "Usar divisibilidade, MDC e MMC para resolver problemas de repartição, tempo e agrupamento.",
+          edital: ["Múltiplos e divisores de números naturais", "Problemas com MDC e MMC"],
+          focus: [
+            "Critérios de divisibilidade",
+            "Decomposição em fatores primos",
+            "MDC e MMC em problemas de encontros e repartições"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Economia I: agropecuária, extrativismo e mineração",
+          objective: "Entender as bases econômicas do Maranhão e as principais cadeias produtivas.",
+          edital: ["Aspectos econômicos: agricultura, pecuária, extrativismo, indústria, mineração"],
+          focus: [
+            "Soja, arroz, milho e agricultura familiar",
+            "Pecuária e extrativismo vegetal",
+            "Mineração de Carajás e indústria de alumínio"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Pontuação",
+          objective: "Usar vírgula, ponto e vírgula, dois-pontos e travessão conforme a estrutura do período.",
+          edital: ["Pontuação"],
+          focus: [
+            "Vírgula em enumeração, aposto e vocativo",
+            "Vírgula entre orações",
+            "Pontuação e mudança de sentido"
+          ],
+          questions: 20
+        },
+        qui: {
+          subject: "inf",
+          title: "Excel: planilhas e fórmulas",
+          objective: "Usar fórmulas, referências e gráficos básicos em planilhas.",
+          edital: ["Ferramentas de produtividade: planilhas (Microsoft Office e Google Workspace)"],
+          focus: [
+            "Células, linhas, colunas e intervalos",
+            "Referências relativas, absolutas e mistas",
+            "SOMA, MÉDIA, MÁXIMO, MÍNIMO, SE e CONT.SE"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Entrevistas e técnicas de coleta",
+          objective: "Conduzir entrevistas e escolher a técnica de coleta adequada ao problema de pesquisa.",
+          edital: ["Entrevistas e técnicas básicas de coleta de informações"],
+          focus: [
+            "Entrevista estruturada, semiestruturada e aberta",
+            "Roteiro, escuta ativa e registro",
+            "Vantagens e limites de cada técnica"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 06
+       --------------------------------------------------------- */
+    {
+      n: 6,
+      start: "2026-12-28",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Frações e operações",
+          objective: "Somar, subtrair, multiplicar e dividir frações, inclusive em problemas com partes de um todo.",
+          edital: ["Frações e operações com frações"],
+          focus: [
+            "Frações equivalentes e simplificação",
+            "Operações com denominadores iguais e diferentes",
+            "Fração de uma quantidade e comparação de frações"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Economia II: logística, portos e turismo",
+          objective: "Relacionar infraestrutura, logística e turismo à economia maranhense.",
+          edital: ["Comércio, serviços, turismo, infraestrutura, portos e ferrovias"],
+          focus: [
+            "Porto de Itaqui e Ferrovia Carajás",
+            "Rodovias e integração regional",
+            "Turismo, comércio e serviços"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Pronomes",
+          objective: "Empregar pronomes pessoais, demonstrativos, relativos e possessivos com correção.",
+          edital: ["Pronomes"],
+          focus: [
+            "Pronomes pessoais e colocação pronominal",
+            "Pronomes demonstrativos e possessivos",
+            "Pronomes relativos e referência textual"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "PowerPoint e Google Workspace",
+          objective: "Criar e editar apresentações e colaborar nas ferramentas do Google Workspace.",
+          edital: ["Ferramentas de produtividade: apresentações (Microsoft Office e Google Workspace)"],
+          focus: [
+            "Slides, layouts e transições",
+            "Apresentação e compartilhamento",
+            "Docs, Sheets e Slides colaborativos"
+          ],
+          questions: 15
+        },
+        sex: {
+          subject: "esp",
+          title: "Conferência e consistência de dados",
+          objective: "Organizar, classificar e corrigir dados coletados com padronização e integridade.",
+          edital: ["Conferência, organização, classificação e registro de dados", "Identificação e correção de inconsistências"],
+          focus: [
+            "Padronização e codificação",
+            "Duplicidade, valores ausentes e outliers",
+            "Registro e rastreabilidade da correção"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 07
+       --------------------------------------------------------- */
+    {
+      n: 7,
+      start: "2027-01-04",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Relações lógicas arbitrárias",
+          objective: "Montar tabelas lógicas e deduzir conclusões a partir de relações dadas.",
+          edital: ["Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos", "Deduzir novas informações e avaliar condições"],
+          focus: [
+            "Leitura do enunciado e extração das pistas",
+            "Tabela de possibilidades e eliminação",
+            "Conclusão necessária × conclusão possível"
+          ],
+          questions: 15
+        },
+        ter: {
+          subject: "ghm",
+          title: "Meio ambiente e povos tradicionais",
+          objective: "Relacionar conservação, conflitos ambientais e direitos de povos e comunidades tradicionais.",
+          edital: ["Questões ambientais, conservação da biodiversidade e desenvolvimento sustentável", "Povos indígenas, comunidades quilombolas e populações tradicionais"],
+          focus: [
+            "Desmatamento e unidades de conservação",
+            "Terras indígenas, quilombolas e populações tradicionais",
+            "Desenvolvimento sustentável e conflitos socioambientais"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Concordância nominal e verbal",
+          objective: "Fazer verbo e nome concordarem com o sujeito e o núcleo corretos.",
+          edital: ["Concordância nominal e concordância verbal"],
+          focus: [
+            "Sujeito composto, partícula 'se' e expressões partitivas",
+            "Concordância com 'haver' e 'existir'",
+            "Concordância nominal: adjetivo, numeral e pronome"
+          ],
+          questions: 20
+        },
+        qui: {
+          subject: "inf",
+          title: "Gmail e Outlook",
+          objective: "Usar e-mail com organização, anexos, cópia oculta e busca eficiente.",
+          edital: ["Correio eletrônico (Gmail e Outlook)"],
+          focus: [
+            "Caixa de entrada, marcadores e pastas",
+            "Anexos, Cco e assinatura",
+            "Filtros, busca e agenda"
+          ],
+          questions: 15
+        },
+        sex: {
+          subject: "esp",
+          title: "População, amostra, variável e dados",
+          objective: "Distinguir população, amostra, tipos de variáveis e tipos de dados.",
+          edital: ["Conceitos básicos de população, amostra, variável e dados"],
+          focus: [
+            "População e amostra",
+            "Variáveis qualitativas e quantitativas",
+            "Dados nominais, ordinais, discretos e contínuos"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 08
+       --------------------------------------------------------- */
+    {
+      n: 8,
+      start: "2027-01-11",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Raciocínio verbal e formação de conceitos",
+          objective: "Reconhecer padrões verbais e classificar elementos por critérios explícitos.",
+          edital: ["Raciocínio verbal, formação de conceitos e discriminação de elementos"],
+          focus: [
+            "Analogias e relações de sentido",
+            "Categorias, atributos e inclusão/exclusão",
+            "Palavras que mudam o sentido do enunciado"
+          ],
+          questions: 15
+        },
+        ter: {
+          subject: "ghm",
+          title: "Maranhão contemporâneo",
+          objective: "Ler o Maranhão de hoje a partir de indicadores e debates atuais.",
+          edital: ["Aspectos políticos, sociais, econômicos, ambientais e culturais do Maranhão na atualidade"],
+          focus: [
+            "Desigualdades regionais e indicadores sociais",
+            "Emprego, renda e pobreza",
+            "Cultura, política e debates ambientais"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Flexão nominal e verbal + vozes",
+          objective: "Reconhecer flexões e transformar vozes verbais sem alterar o sentido.",
+          edital: ["Flexão nominal e flexão verbal", "Vozes do verbo"],
+          focus: [
+            "Gênero, número e grau do substantivo e do adjetivo",
+            "Tempos e modos verbais",
+            "Voz ativa, passiva e reflexiva"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "Reuniões virtuais",
+          objective: "Conhecer recursos de Teams, Zoom e Google Meet.",
+          edital: ["Ferramentas de reuniões virtuais (Microsoft Teams, Zoom e Google Meet)"],
+          focus: [
+            "Criar sala, convidar e agendar",
+            "Compartilhar tela, chat e gravação",
+            "Permissões e segurança da reunião"
+          ],
+          questions: 15
+        },
+        sex: {
+          subject: "esp",
+          title: "Frequência, porcentagem e medidas centrais",
+          objective: "Calcular e interpretar frequências, porcentagens, média, mediana e moda.",
+          edital: ["Frequência, porcentagem, média, mediana e moda"],
+          focus: [
+            "Frequência absoluta e relativa",
+            "Média simples e ponderada",
+            "Mediana e moda em listas e tabelas"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 09
+       --------------------------------------------------------- */
+    {
+      n: 9,
+      start: "2027-01-18",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Raciocínio sequencial",
+          objective: "Identificar a regra de construção de sequências numéricas e de figuras.",
+          edital: ["Raciocínio sequencial"],
+          focus: [
+            "Diferenças, razões e alternâncias",
+            "Sequências numéricas e figuras",
+            "Generalização e próximo termo"
+          ],
+          questions: 15
+        },
+        ter: {
+          subject: "ghm",
+          title: "Povos originários, colonização e França Equinocial",
+          objective: "Entender a presença indígena, a tentativa francesa e a ocupação portuguesa no Maranhão.",
+          edital: ["Povos originários e colonização", "França Equinocial e ocupação portuguesa"],
+          focus: [
+            "Povos indígenas do território maranhense",
+            "França Equinocial e a fundação de São Luís (1612)",
+            "Retomada portuguesa e consequências"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Correlação de tempos e modos",
+          objective: "Manter a coerência temporal entre as orações de um período.",
+          edital: ["Correlação de tempos e modos verbais"],
+          focus: [
+            "Presente, pretérito e futuro",
+            "Subjuntivo e condicionais",
+            "Sequência lógica entre orações"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "Redes: internet e intranet",
+          objective: "Diferenciar internet, intranet e os conceitos básicos de redes.",
+          edital: ["Redes de computadores: conceitos básicos de internet e intranet"],
+          focus: [
+            "LAN, WAN e protocolos",
+            "IP, DNS e HTTP",
+            "Internet, intranet e extranet"
+          ],
+          questions: 15
+        },
+        sex: {
+          subject: "esp",
+          title: "Taxas, proporções e índices",
+          objective: "Calcular e interpretar taxas, proporções e números-índice.",
+          edital: ["Taxas, proporções e índices"],
+          focus: [
+            "Taxa, razão e proporção",
+            "Números-índice e base",
+            "Variação e interpretação"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 10
+       --------------------------------------------------------- */
+    {
+      n: 10,
+      start: "2027-01-25",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Orientação espacial e temporal",
+          objective: "Resolver problemas de posição, deslocamento, calendário e ordem de eventos.",
+          edital: ["Orientação espacial e temporal"],
+          focus: [
+            "Mapas simples, direções e deslocamentos",
+            "Antes, depois e simultaneidade",
+            "Calendário, prazos e contagem de dias"
+          ],
+          questions: 15
+        },
+        ter: {
+          subject: "ghm",
+          title: "São Luís colonial e escravidão",
+          objective: "Relacionar a formação de São Luís à economia colonial e à escravidão indígena e africana.",
+          edital: ["Fundação e formação de São Luís", "Economia e sociedade colonial", "Escravidão indígena e africana"],
+          focus: [
+            "Fundação e crescimento de São Luís",
+            "Sociedade colonial e elites",
+            "Escravidão indígena e africana; resistência"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Regência nominal e verbal",
+          objective: "Usar preposições e complementos conforme a regência.",
+          edital: ["Regência nominal e regência verbal"],
+          focus: [
+            "Verbos de regência dupla",
+            "Nomes e preposições",
+            "Mudança de sentido pela regência"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "Navegadores e busca avançada",
+          objective: "Usar navegadores, atalhos e operadores de busca.",
+          edital: ["Navegadores de internet (Microsoft Edge, Mozilla Firefox e Google Chrome)", "Pesquisa e busca avançada na internet"],
+          focus: [
+            "Abas, favoritos, histórico e downloads",
+            "Operadores de busca e filtros",
+            "Segurança ao navegar"
+          ],
+          questions: 15
+        },
+        sex: {
+          subject: "esp",
+          title: "Tabelas, gráficos e apresentação",
+          objective: "Escolher e interpretar a apresentação adequada dos dados de uma pesquisa.",
+          edital: ["Leitura e interpretação de tabelas e gráficos", "Organização e apresentação de resultados"],
+          focus: [
+            "Tabelas: título, fonte e unidades",
+            "Gráficos de barras, linhas e setores",
+            "Conclusão apoiada nos dados"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 11
+       --------------------------------------------------------- */
+    {
+      n: 11,
+      start: "2027-02-01",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Dedução e validade de argumentos",
+          objective: "Distinguir conclusão válida de conclusão apenas plausível.",
+          edital: ["Compreensão do processo lógico que, a partir de hipóteses, conduz a conclusões determinadas"],
+          focus: [
+            "Premissas e conclusão",
+            "Silogismos e contraexemplos",
+            "Negação de proposições"
+          ],
+          questions: 15
+        },
+        ter: {
+          subject: "ghm",
+          title: "Algodão, Independência e província",
+          objective: "Entender o ciclo do algodão e a adesão do Maranhão à Independência.",
+          edital: ["Produção algodoeira e transformações econômicas", "Independência e formação da província"],
+          focus: [
+            "Ciclo do algodão e elites locais",
+            "Adesão do Maranhão à Independência (1823)",
+            "Formação da província e transformações"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Morfossintaxe",
+          objective: "Relacionar classes de palavras e funções sintáticas.",
+          edital: ["Morfossintaxe"],
+          focus: [
+            "Sujeito, predicado, objeto e adjunto",
+            "Classes de palavras e funções",
+            "Análise de períodos"
+          ],
+          questions: 20
+        },
+        qui: {
+          subject: "inf",
+          title: "Segurança: ameaças digitais",
+          objective: "Reconhecer golpes e ameaças comuns no ambiente digital.",
+          edital: ["Ameaças digitais, vírus, malware, phishing e engenharia social"],
+          focus: [
+            "Vírus, malware e ransomware",
+            "Phishing e engenharia social",
+            "Sinais de golpe e boas práticas"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Informática aplicada: texto e planilha",
+          objective: "Usar editor de texto e planilha para organizar dados de pesquisa.",
+          edital: ["Uso de editores de texto e planilhas eletrônicas", "Digitação, organização e formatação de dados"],
+          focus: [
+            "Formatação e organização de texto",
+            "Tabelas e digitação de dados",
+            "Planilhas para registro e conferência"
+          ],
+          questions: 15
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 12
+       --------------------------------------------------------- */
+    {
+      n: 12,
+      start: "2027-02-08",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Estatística: média, mediana e moda",
+          objective: "Calcular e interpretar as medidas de tendência central em listas e tabelas.",
+          edital: ["Medidas de tendência central: moda, mediana, média aritmética simples e ponderada"],
+          focus: [
+            "Média simples e ponderada",
+            "Mediana com número par e ímpar de dados",
+            "Moda e escolha da medida mais adequada"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Balaiada",
+          objective: "Explicar a Balaiada em contexto, causas, personagens e consequências.",
+          edital: ["Balaiada: contexto, causas, principais personagens, desenvolvimento e consequências"],
+          focus: [
+            "Crise social e econômica no Maranhão",
+            "Cabanos, Balaio e lideranças",
+            "Repressão e consequências"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Formação de palavras",
+          objective: "Reconhecer radicais, afixos e processos de formação de palavras.",
+          edital: ["Elementos estruturais e processos de formação de palavras"],
+          focus: [
+            "Derivação e composição",
+            "Prefixos, sufixos e parassíntese",
+            "Família lexical e sentido"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "Segurança: proteção e backup",
+          objective: "Aplicar mecanismos de proteção, senhas fortes e backup.",
+          edital: ["Antivírus, firewall, senhas seguras, autenticação multifator e procedimentos de backup"],
+          focus: [
+            "Antivírus e firewall",
+            "Senhas fortes e autenticação multifator",
+            "Backup 3-2-1 e restauração"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Planilhas, gráficos e segurança",
+          objective: "Produzir tabelas e gráficos em planilha e proteger os dados da pesquisa.",
+          edital: ["Operações básicas em planilhas eletrônicas", "Elaboração de tabelas e gráficos", "Organização, armazenamento e segurança de dados"],
+          focus: [
+            "Fórmulas e funções básicas",
+            "Gráficos a partir de tabelas",
+            "Backup, senhas e compartilhamento seguro"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 13
+       --------------------------------------------------------- */
+    {
+      n: 13,
+      start: "2027-02-15",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Estatística: dispersão",
+          objective: "Calcular e interpretar amplitude, desvio médio, variância e desvio padrão.",
+          edital: ["Medidas de dispersão: desvio médio, amplitude, variância, desvio padrão"],
+          focus: [
+            "Amplitude e desvio médio",
+            "Variância populacional e amostral",
+            "Desvio padrão e interpretação"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Primeira República e século XX",
+          objective: "Acompanhar as transformações políticas e econômicas do Maranhão republicano.",
+          edital: ["Maranhão na Primeira República", "Transformações econômicas, políticas e sociais no século XX"],
+          focus: [
+            "Oligarquias e política republicana",
+            "Economia e sociedade",
+            "Industrialização e urbanização"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Coordenação, subordinação e conectivos",
+          objective: "Classificar orações e escolher o conectivo que preserva o sentido.",
+          edital: ["Coordenação e subordinação", "Conectivos"],
+          focus: [
+            "Orações coordenadas",
+            "Orações subordinadas",
+            "Conjunções e valor semântico"
+          ],
+          questions: 20
+        },
+        qui: {
+          subject: "inf",
+          title: "IA generativa",
+          objective: "Entender usos e limites da IA generativa no trabalho administrativo.",
+          edital: ["Inteligência artificial generativa e aplicações (Copilot e Gemini)", "Uso responsável e proteção de informações"],
+          focus: [
+            "O que é IA generativa e como usar prompts",
+            "Copilot e Gemini na produtividade",
+            "Verificação, privacidade e uso responsável"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Indicadores: conceito e tipos",
+          objective: "Entender o que é um indicador, para que serve e como é construído.",
+          edital: ["Conceito e finalidade dos indicadores", "Indicadores demográficos, sociais e econômicos"],
+          focus: [
+            "Indicador × dado × estatística",
+            "Finalidade e construção",
+            "Tipos e limites de uso"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 14
+       --------------------------------------------------------- */
+    {
+      n: 14,
+      start: "2027-02-22",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Gráficos e tabelas",
+          objective: "Extrair dados e conclusões de tabelas, histogramas, gráficos de setores e infográficos.",
+          edital: ["Leitura e interpretação de gráficos (histogramas, setores, infográficos) e tabelas"],
+          focus: [
+            "Escalas, eixos e unidades",
+            "Histogramas e gráficos de setores",
+            "Armadilhas de leitura e comparação"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Grandes projetos e infraestrutura",
+          objective: "Entender os grandes projetos e seus impactos no território maranhense.",
+          edital: ["Industrialização, urbanização, grandes projetos, mineração e infraestrutura"],
+          focus: [
+            "Carajás, Alumar e Porto de Itaqui",
+            "Ferrovias, rodovias e integração",
+            "Impactos sociais e ambientais"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Figuras de linguagem e intertextualidade",
+          objective: "Identificar figuras de linguagem e relações entre textos.",
+          edital: ["Figuras de linguagem", "Intertextualidade"],
+          focus: [
+            "Metáfora, metonímia, ironia e hipérbole",
+            "Intertextualidade e paródia",
+            "Efeitos de sentido"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "LGPD",
+          objective: "Conhecer conceitos e obrigações básicas da Lei Geral de Proteção de Dados.",
+          edital: ["Lei Geral de Proteção de Dados Pessoais (LGPD)"],
+          focus: [
+            "Dados pessoais e dados sensíveis",
+            "Bases legais e princípios",
+            "Direitos do titular e ANPD"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Indicadores de população, trabalho, renda e saúde",
+          objective: "Ler indicadores sociais e socioeconômicos e tirar conclusões.",
+          edital: ["Indicadores de população, trabalho, renda, educação, saúde e desenvolvimento", "Leitura e interpretação de indicadores e dados estatísticos"],
+          focus: [
+            "Taxa de desemprego, renda e pobreza",
+            "Educação, saúde e IDH",
+            "Leitura crítica de indicadores"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 15
+       --------------------------------------------------------- */
+    {
+      n: 15,
+      start: "2027-03-01",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Problemas integrados",
+          objective: "Resolver problemas que combinam proporção, porcentagem, estatística e lógica.",
+          edital: ["Revisão integrada dos tópicos de Matemática e Raciocínio Lógico"],
+          focus: [
+            "Identificar o tema da questão",
+            "Escolher o caminho mais curto",
+            "Conferir unidades e ordem de grandeza"
+          ],
+          questions: 25
+        },
+        ter: {
+          subject: "ghm",
+          title: "Redemocratização e Maranhão contemporâneo",
+          objective: "Relacionar redemocratização, política e sociedade no Maranhão recente.",
+          edital: ["Maranhão contemporâneo e processo de redemocratização"],
+          focus: [
+            "Transição democrática",
+            "Constituição estadual e política",
+            "Movimentos sociais e eleições"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Discurso e contexto histórico",
+          objective: "Transformar discursos e situar o texto no contexto histórico.",
+          edital: ["Discurso direto, indireto e indireto livre", "Relação do texto com seu contexto histórico"],
+          focus: [
+            "Discurso direto, indireto e indireto livre",
+            "Verbos de elocução",
+            "Contexto histórico e anacronismo"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "Governo digital e interoperabilidade",
+          objective: "Entender documentos eletrônicos, assinaturas e interoperabilidade na Administração Pública.",
+          edital: ["Transformação digital: governo digital, processos e documentos eletrônicos", "Assinaturas eletrônicas e interoperabilidade entre sistemas"],
+          focus: [
+            "Processo eletrônico e documento digital",
+            "Assinatura eletrônica e assinatura digital",
+            "gov.br, transparência e interoperabilidade"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Realidade socioeconômica do MA I",
+          objective: "Caracterizar a população e o mercado de trabalho maranhense.",
+          edital: ["Aspectos demográficos, sociais e econômicos do Maranhão", "População e distribuição territorial", "Trabalho, emprego, renda e pobreza"],
+          focus: [
+            "Demografia e distribuição territorial",
+            "Emprego, renda e informalidade",
+            "Pobreza e desigualdades"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 16
+       --------------------------------------------------------- */
+    {
+      n: 16,
+      start: "2027-03-08",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Simulado de Matemática e RL",
+          objective: "Medir o desempenho em 20 questões no ritmo da prova.",
+          edital: ["Simulado de Matemática e Raciocínio Lógico"],
+          focus: [
+            "20 questões em 40 minutos",
+            "Correção imediata",
+            "Registro dos erros por tema"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Cultura, patrimônio e manifestações",
+          objective: "Reconhecer as manifestações culturais e o patrimônio maranhense.",
+          edital: ["Cultura, patrimônio histórico e manifestações culturais", "Bumba meu boi, Tambor de Crioula, Tambor de Mina, reggae", "Literatura, personalidades e patrimônio material e imaterial"],
+          focus: [
+            "Bumba meu boi, Tambor de Crioula e Tambor de Mina",
+            "Reggae e manifestações populares",
+            "Literatura, personalidades e patrimônio"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Redação oficial e reescrita",
+          objective: "Reescrever frases e períodos sem alterar o sentido e aplicar a redação oficial.",
+          edital: ["Redação Oficial", "Confronto e reconhecimento de frases corretas e incorretas", "Organização, reorganização, equivalência e transformação de estruturas"],
+          focus: [
+            "Clareza, concisão e impessoalidade",
+            "Reescrita e equivalência de sentido",
+            "Padrão ofício e transformação de estruturas"
+          ],
+          questions: 20
+        },
+        qui: {
+          subject: "inf",
+          title: "Simulado de Informática",
+          objective: "Medir o desempenho em 20 questões no ritmo da prova.",
+          edital: ["Simulado de Noções de Informática"],
+          focus: [
+            "20 questões em 40 minutos",
+            "Correção imediata",
+            "Registro dos erros por tema"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Realidade socioeconômica do MA II",
+          objective: "Interpretar educação, saúde, urbanização e indicadores do Maranhão.",
+          edital: ["Educação, saúde e condições de vida", "Urbanização, ruralidade e desigualdades regionais", "Principais indicadores socioeconômicos do Maranhão"],
+          focus: [
+            "Educação, saúde e saneamento",
+            "Urbanização, ruralidade e desigualdades",
+            "Principais indicadores maranhenses"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 17
+       --------------------------------------------------------- */
+    {
+      n: 17,
+      start: "2027-03-15",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Revisão dirigida: erros em Matemática",
+          objective: "Refazer as questões erradas e fechar lacunas de Matemática e RL.",
+          edital: ["Revisão dos tópicos com maior erro"],
+          focus: [
+            "Revisar os 3 temas com menor acerto",
+            "Refazer 10 questões erradas",
+            "Explicar a resolução em voz alta"
+          ],
+          questions: 15
+        },
+        ter: {
+          subject: "ghm",
+          title: "Revisão de Geografia do Maranhão",
+          objective: "Fixar mapas, clima, economia e população do estado.",
+          edital: ["Revisão de Geografia do Maranhão"],
+          focus: [
+            "Mapa mental do território",
+            "Clima, biomas e bacias",
+            "Economia e população"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Revisão de interpretação e gramática",
+          objective: "Refazer questões erradas e fechar lacunas de Português.",
+          edital: ["Revisão dos tópicos com maior erro"],
+          focus: [
+            "Interpretação de textos",
+            "Pontuação e concordância",
+            "Refazer 15 questões erradas"
+          ],
+          questions: 15
+        },
+        qui: {
+          subject: "inf",
+          title: "Revisão dirigida: erros em Informática",
+          objective: "Refazer as questões erradas e fechar lacunas de Informática.",
+          edital: ["Revisão dos tópicos com maior erro"],
+          focus: [
+            "Excel, segurança e LGPD",
+            "Refazer 15 questões erradas",
+            "Revisar atalhos e conceitos"
+          ],
+          questions: 15
+        },
+        sex: {
+          subject: "esp",
+          title: "Revisão de fundamentos e coleta",
+          objective: "Refazer questões de pesquisa, ética e coleta de dados.",
+          edital: ["Revisão de Fundamentos de Pesquisa e Coleta de Dados"],
+          focus: [
+            "Pesquisa e etapas",
+            "Ética e instrumentos",
+            "20 questões e correção"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 18
+       --------------------------------------------------------- */
+    {
+      n: 18,
+      start: "2027-03-22",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Segundo simulado de Matemática",
+          objective: "Confirmar a evolução e ajustar o ritmo de prova.",
+          edital: ["Simulado de Matemática e Raciocínio Lógico"],
+          focus: [
+            "20 questões em 40 minutos",
+            "Comparar com o primeiro simulado",
+            "Revisar os erros restantes"
+          ],
+          questions: 20
+        },
+        ter: {
+          subject: "ghm",
+          title: "Revisão de História e simulado",
+          objective: "Fixar a linha do tempo e os grandes períodos da história maranhense.",
+          edital: ["Revisão de História do Maranhão", "Simulado de Geografia e História do Maranhão"],
+          focus: [
+            "Linha do tempo: colônia, império, república",
+            "Balaiada e grandes projetos",
+            "20 questões e correção"
+          ],
+          questions: 20
+        },
+        qua: {
+          subject: "por",
+          title: "Simulado de Português",
+          objective: "Medir o desempenho em 20 questões no ritmo da prova.",
+          edital: ["Simulado de Língua Portuguesa"],
+          focus: [
+            "20 questões em 40 minutos",
+            "Correção imediata",
+            "Erros por tema"
+          ],
+          questions: 20
+        },
+        qui: {
+          subject: "inf",
+          title: "Segundo simulado de Informática",
+          objective: "Confirmar a evolução e ajustar o ritmo de prova.",
+          edital: ["Simulado de Noções de Informática"],
+          focus: [
+            "20 questões em 40 minutos",
+            "Comparar com o primeiro simulado",
+            "Revisar os erros restantes"
+          ],
+          questions: 20
+        },
+        sex: {
+          subject: "esp",
+          title: "Revisão de estatística e indicadores",
+          objective: "Fixar estatística, indicadores e leitura de dados.",
+          edital: ["Revisão de Noções de Estatística e Indicadores"],
+          focus: [
+            "Fórmulas e interpretação",
+            "Indicadores do Maranhão",
+            "20 questões e correção"
+          ],
+          questions: 20
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 19
+       --------------------------------------------------------- */
+    {
+      n: 19,
+      start: "2027-03-29",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Reta final: fórmulas e pegadinhas",
+          objective: "Revisar fórmulas, conceitos e pegadinhas em uma passada rápida.",
+          edital: ["Revisão final de Matemática e Raciocínio Lógico"],
+          focus: [
+            "Formulário de bolso",
+            "10 questões mistas",
+            "Revisar anotações de erro"
+          ],
+          questions: 10
+        },
+        ter: {
+          subject: "ghm",
+          title: "Reta final: mapas e linha do tempo",
+          objective: "Revisar os pontos mais cobrados de Geografia e História do Maranhão.",
+          edital: ["Revisão final de Geografia e História do Maranhão"],
+          focus: [
+            "Mapas e regionalização",
+            "Datas-chave e personagens",
+            "10 questões mistas"
+          ],
+          questions: 10
+        },
+        qua: {
+          subject: "por",
+          title: "Reta final: gramática e interpretação",
+          objective: "Revisar os pontos mais cobrados de Língua Portuguesa.",
+          edital: ["Revisão final de Língua Portuguesa"],
+          focus: [
+            "Interpretação e reescrita",
+            "Crase, pontuação e concordância",
+            "10 questões mistas"
+          ],
+          questions: 10
+        },
+        qui: {
+          subject: "inf",
+          title: "Reta final: atalhos e conceitos",
+          objective: "Revisar atalhos, conceitos e pegadinhas de Informática.",
+          edital: ["Revisão final de Noções de Informática"],
+          focus: [
+            "Excel, segurança e LGPD",
+            "Governo digital e IA",
+            "10 questões mistas"
+          ],
+          questions: 10
+        },
+        sex: {
+          subject: "esp",
+          title: "Reta final: específicas",
+          objective: "Revisar os temas de maior peso e as pegadinhas das específicas.",
+          edital: ["Revisão final de Conhecimentos Específicos"],
+          focus: [
+            "Pesquisa, coleta e estatística",
+            "Indicadores e realidade do Maranhão",
+            "10 questões mistas"
+          ],
+          questions: 10
+        }
+      }
+    }
+  ],
+
+  /* Feriados e datas especiais que podem afetar a semana */
+  holidays: {
+    "2026-12-25": { nome: "Natal", nota: "Feriado. Se não estudar, faça a sessão de sexta no sábado ou na segunda seguinte, sem dobrar o dia." },
+    "2027-01-01": { nome: "Ano Novo", nota: "Feriado. Retome na segunda com a sessão da semana 07." },
+    "2027-03-02": { nome: "Carnaval", nota: "Ponto facultativo. Se houver folga, adiante a sessão de terça para quarta ou quinta." },
+    "2027-03-26": { nome: "Sexta-feira Santa", nota: "Feriado. Faça a sessão de sexta no sábado ou na segunda seguinte." }
+  },
+
+  /* Frases reais, com fonte. A frase do dia muda a cada dia. */
+  quotes: [
+    { text: "Não há vento favorável para quem não sabe a que porto se dirige.", author: "Sêneca", source: "Cartas a Lucílio, 71" },
+    { text: "Dividir cada uma das dificuldades que examinei em tantas parcelas quantas fossem possíveis e necessárias para melhor resolvê-las.", author: "René Descartes", source: "Discurso do Método, Parte II" },
+    { text: "Ao amanhecer, quando tiveres dificuldade em levantar, pensa: desperto para realizar o trabalho de um ser humano.", author: "Marco Aurélio", source: "Meditações, V, 1" },
+    { text: "Nenhuma grande coisa é criada de repente, como não se cria um cacho de uvas ou um figo.", author: "Epicteto", source: "Discursos, I, 15" },
+    { text: "A atenção é a forma mais rara e mais pura de generosidade.", author: "Simone Weil", source: "Carta a Joë Bousquet, 1942" },
+    { text: "Ler torna o homem completo; discutir, pronto; escrever, exato.", author: "Francis Bacon", source: "Ensaios, Dos Estudos" },
+    { text: "Quem tem um porquê para viver suporta quase qualquer como.", author: "Friedrich Nietzsche", source: "Crepúsculo dos Ídolos, Máximas e Flechas, 12" },
+    { text: "Viva as perguntas agora. Talvez você viva, aos poucos, sem perceber, até um dia distante, a resposta.", author: "Rainer Maria Rilke", source: "Cartas a um Jovem Poeta" },
+    { text: "O que a vida quer da gente é coragem.", author: "Guimarães Rosa", source: "Grande Sertão: Veredas" },
+    { text: "Se vi mais longe, foi por estar de pé sobre ombros de gigantes.", author: "Isaac Newton", source: "Carta a Robert Hooke, 1675" },
+    { text: "O gênio é um por cento de inspiração e noventa e nove por cento de transpiração.", author: "Thomas Edison", source: "Harper's Monthly, 1932" },
+    { text: "A invencibilidade está na defesa; a possibilidade de vitória, no ataque.", author: "Sun Tzu", source: "A Arte da Guerra" },
+    { text: "Apressa-te a viver bem e pensa que cada dia é, por si só, uma vida.", author: "Sêneca", source: "Cartas a Lucílio, 101" },
+    { text: "Você não se eleva ao nível dos seus objetivos; você cai ao nível dos seus sistemas.", author: "James Clear", source: "Hábitos Atômicos" },
+    { text: "A perfeição é alcançada não quando não há mais nada a acrescentar, mas quando não há mais nada a retirar.", author: "Antoine de Saint-Exupéry", source: "Terra dos Homens" },
+    { text: "Uma viagem de mil milhas começa com um único passo.", author: "Lao-Tsé", source: "Tao Te Ching, capítulo 64" },
+    { text: "Ninguém entra duas vezes no mesmo rio.", author: "Heráclito", source: "Fragmento 91" },
+    { text: "No meio do inverno, aprendi finalmente que havia em mim um verão invencível.", author: "Albert Camus", source: "Retour à Tipasa" },
+    { text: "O hábito é a enorme roda dentada da sociedade, o seu mais precioso agente de conservação.", author: "William James", source: "Princípios de Psicologia" },
+    { text: "A vida não examinada não vale a pena ser vivida.", author: "Sócrates", source: "Apologia de Sócrates, 38a" },
+    { text: "Sapere aude! Tem coragem de fazer uso do teu próprio entendimento.", author: "Immanuel Kant", source: "O que é o Iluminismo?" },
+    { text: "Nada de grande foi jamais realizado sem entusiasmo.", author: "Ralph Waldo Emerson", source: "Ensaios, Círculos" },
+    { text: "Nós nos tornamos justos praticando atos justos, temperantes praticando atos temperantes, corajosos praticando atos corajosos.", author: "Aristóteles", source: "Ética a Nicômaco, II, 1" },
+    { text: "Tudo vale a pena se a alma não é pequena.", author: "Fernando Pessoa", source: "Mensagem" },
+    { text: "A melhor maneira de prever o futuro é inventá-lo.", author: "Alan Kay", source: "Atribuída a Alan Kay" },
+    { text: "Preste atenção. Fique maravilhado. Conte a respeito.", author: "Mary Oliver", source: "Sometimes" },
+    { text: "O primeiro princípio é que você não deve se enganar, e você é a pessoa mais fácil de enganar.", author: "Richard Feynman", source: "Cargo Cult Science, 1974" },
+    { text: "Em algum lugar, algo incrível está esperando para ser conhecido.", author: "Carl Sagan", source: "Cosmos" },
+    { text: "Entusiasmo é comum. A perseverança é rara.", author: "Angela Duckworth", source: "Grit" },
+    { text: "A clareza sobre o que importa traz clareza sobre o que não importa.", author: "Cal Newport", source: "Deep Work" },
+    { text: "A educação não transforma o mundo. A educação muda as pessoas. Pessoas transformam o mundo.", author: "Paulo Freire", source: "Atribuída a Paulo Freire" },
+    { text: "Quando não podemos mudar uma situação, o desafio é mudar a nós mesmos.", author: "Viktor Frankl", source: "Em Busca de Sentido" }
+  ]
+};
+
+</script>
+<script>
+/* ============================================================
+   Zerar o Edital — lógica do aplicativo
+   Dados: data.js · Estado local: localStorage · Backup: jsonstorage.com
+   ============================================================ */
+
+(() => {
+  'use strict';
+
+  const PLAN = window.PLAN_DATA;
+  const app = document.getElementById('app');
+
+  if (!PLAN || !app) {
+    document.body.innerHTML = '<p style="padding:32px;font-family:Georgia,serif">Não foi possível carregar os dados do plano.</p>';
+    return;
+  }
+
+  /* ---------- Constantes ---------- */
+
+  const DAYS = [
+    { key: 'seg', label: 'Segunda', short: 'S' },
+    { key: 'ter', label: 'Terça', short: 'T' },
+    { key: 'qua', label: 'Quarta', short: 'Q' },
+    { key: 'qui', label: 'Quinta', short: 'Q' },
+    { key: 'sex', label: 'Sexta', short: 'S' }
+  ];
+  const DAY_KEYS = DAYS.map(d => d.key);
+  const SUBJECTS = {};
+  PLAN.subjects.forEach(s => { SUBJECTS[s.id] = s; });
+
+  const START = parseISO(PLAN.meta.inicio);
+  const END = parseISO(PLAN.meta.fim);
+  const EXAM = parseISO(PLAN.meta.prova);
+  const TOTAL_WEEKS = PLAN.weeks.length;
+  const TOTAL_SESSIONS = TOTAL_WEEKS * DAYS.length;
+  const RING_C = 163.36;
+
+  const STORE_KEY = 'zerar-edital-v1';
+  const CRED_KEY = 'zerar-edital-cred-v1';
+  const API_ROOT = 'https://jsonstorage.com';
+
+  /* ---------- Utilidades ---------- */
+
+  function parseISO(value) {
+    const [y, m, d] = String(value).split('-').map(Number);
+    return new Date(y, (m || 1) - 1, d || 1);
+  }
+
+  function isoOf(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function todayISO() { return isoOf(new Date()); }
+
+  function addDays(date, n) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+
+  function diffDays(a, b) {
+    return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) -
+      Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+  }
+
+  function mondayOf(date) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const wd = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - wd);
+    return d;
+  }
+
+  function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+
+  function capitalize(text) {
+    return text ? text.charAt(0).toUpperCase() + text.slice(1) : '';
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  const FMT_LONG = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+  const FMT_DAY_MONTH = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' });
+  const FMT_DATE = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const FMT_DATE_TIME = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const FMT_TIME = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const WEEKDAY_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  const MONTH_SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+  function fmtLongDate(date) { return capitalize(FMT_LONG.format(date)); }
+  function fmtShortDate(date) { return FMT_DAY_MONTH.format(date).replace(' de ', ' ').replace('.', ''); }
+  function fmtCompactDate(date) { return `${WEEKDAY_SHORT[date.getDay()]}, ${date.getDate()} ${MONTH_SHORT[date.getMonth()]} ${date.getFullYear()}`; }
+  function fmtDate(value) {
+    const d = typeof value === 'string' ? parseISO(value) : new Date(value);
+    return FMT_DATE.format(d);
+  }
+  function fmtDateTime(value) {
+    if (!value) return '—';
+    const d = new Date(value);
+    return isNaN(d.getTime()) ? '—' : FMT_DATE_TIME.format(d);
+  }
+  function fmtTime(value) {
+    if (!value) return '—';
+    const d = new Date(value);
+    return isNaN(d.getTime()) ? '—' : FMT_TIME.format(d);
+  }
+  function fmtDateTimeShort(value) {
+    if (!value) return '—';
+    const d = new Date(value);
+    if (isoOf(d) === todayISO()) return 'hoje, ' + FMT_TIME.format(d);
+    return FMT_DATE.format(d) + ', ' + FMT_TIME.format(d);
+  }
+
+  function fmtRange(startISO, endISO) {
+    const a = parseISO(startISO);
+    const b = parseISO(endISO);
+    if (a.getMonth() === b.getMonth()) {
+      return `${a.getDate()} a ${b.getDate()} de ${new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(b)}`;
+    }
+    return `${a.getDate()} de ${new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(a)} a ${b.getDate()} de ${new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(b)}`;
+  }
+
+  function fmtRelativeDays(date) {
+    const diff = diffDays(parseISO(todayISO()), date);
+    if (diff === 0) return 'hoje';
+    if (diff === 1) return 'amanhã';
+    if (diff === -1) return 'ontem';
+    if (diff < 0) return `há ${Math.abs(diff)} dias`;
+    return `em ${diff} dias`;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  /* ---------- Ícones ---------- */
+
+  const ICONS = {
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+    route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.5a4.75 4.75 0 0 1-.5 9.5Z"/><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5"/></svg>',
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+    coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h2.2a2.8 2.8 0 0 1 0 5.6H17M6 4v2M10 3v3M14 4v2"/></svg>'
+  };
+  function icon(name) { return ICONS[name] || ''; }
+
+  /* ---------- Tema (claro / noturno) ---------- */
+
+  const THEME_KEY = 'zerar-edital-tema';
+  const THEME_META_LIGHT = '#f5f1e8';
+  const THEME_META_DARK = '#141713';
+  let theme = 'light';
+
+  function storedTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (err) { /* sem armazenamento */ }
+    return null;
+  }
+
+  function systemTheme() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function syncThemeButtons() {
+    const dark = theme === 'dark';
+    document.querySelectorAll('[data-action="theme-toggle"]').forEach(btn => {
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.setAttribute('aria-label', dark ? 'Modo claro' : 'Modo noturno');
+      const iconEl = btn.querySelector('.theme-btn-icon');
+      if (iconEl) iconEl.innerHTML = dark ? icon('sun') : icon('moon');
+      const labelEl = btn.querySelector('.theme-btn-label');
+      if (labelEl) labelEl.textContent = dark ? 'Modo claro' : 'Modo noturno';
+    });
+  }
+
+  function applyTheme(mode, save) {
+    theme = mode === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? THEME_META_DARK : THEME_META_LIGHT);
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, theme); } catch (err) { /* sem armazenamento */ }
+    }
+    syncThemeButtons();
+  }
+
+  /* ---------- Estado ---------- */
+
+  function blankState() {
+    return { version: 1, done: {}, reviews: {}, quiz: {}, notes: {}, createdAt: Date.now(), updatedAt: Date.now() };
+  }
+
+  function seedState() {
+    const s = blankState();
+    s.done['1-seg'] = {
+      aula: true,
+      q: false,
+      aulaAt: parseISO('2026-11-23').getTime() + 20 * 3600000,
+      doneAt: null
+    };
+    return s;
+  }
+
+  function sanitizeState(raw) {
+    if (raw && typeof raw === 'object' && raw.app === 'zerar-edital' && raw.state) raw = raw.state;
+    const base = blankState();
+    if (!raw || typeof raw !== 'object') return base;
+    ['done', 'reviews', 'quiz', 'notes'].forEach(group => {
+      if (raw[group] && typeof raw[group] === 'object' && !Array.isArray(raw[group])) {
+        base[group] = raw[group];
+      }
+    });
+    if (typeof raw.createdAt === 'number') base.createdAt = raw.createdAt;
+    if (typeof raw.updatedAt === 'number') base.updatedAt = raw.updatedAt;
+
+    Object.keys(base.done).forEach(key => {
+      const rec = base.done[key];
+      if (!rec || typeof rec !== 'object') { delete base.done[key]; return; }
+      const aula = !!rec.aula;
+      const q = !!rec.q;
+      base.done[key] = {
+        aula,
+        q,
+        aulaAt: typeof rec.aulaAt === 'number' ? rec.aulaAt : null,
+        qAt: typeof rec.qAt === 'number' ? rec.qAt : null,
+        doneAt: aula && q
+          ? (typeof rec.doneAt === 'number' ? rec.doneAt : rec.qAt || rec.aulaAt || base.updatedAt || Date.now())
+          : null
+      };
+    });
+    Object.keys(base.reviews).forEach(id => {
+      if (typeof base.reviews[id] !== 'number') delete base.reviews[id];
+    });
+    Object.keys(base.quiz).forEach(key => {
+      const value = base.quiz[key];
+      if (typeof value !== 'number' || !isFinite(value)) delete base.quiz[key];
+      else base.quiz[key] = Math.max(0, Math.round(value));
+    });
+    Object.keys(base.notes).forEach(key => {
+      if (typeof base.notes[key] !== 'string') delete base.notes[key];
+    });
+    return base;
+  }
+
+  function loadState() {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(STORE_KEY);
+      if (raw) return sanitizeState(JSON.parse(raw));
+    } catch (err) { /* dado local inválido: recomeça abaixo */ }
+    const seed = seedState();
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(seed)); } catch (err) { /* sem armazenamento */ }
+    return seed;
+  }
+
+  function loadCredentials() {
+    try {
+      const raw = localStorage.getItem(CRED_KEY);
+      if (!raw) return null;
+      const c = JSON.parse(raw);
+      return c && c.id && c.key ? c : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveCredentials() {
+    try {
+      if (credentials) localStorage.setItem(CRED_KEY, JSON.stringify(credentials));
+      else localStorage.removeItem(CRED_KEY);
+    } catch (err) { /* sem armazenamento disponível */ }
+  }
+
+  let state = loadState();
+  let credentials = loadCredentials();
+
+  let view = 'hoje';
+  let selectedISO = todayISO();
+  let weekCursor = clamp(weekNumberForDate(parseISO(selectedISO)), 1, TOTAL_WEEKS);
+  let trailFilter = 'all';
+  let quoteOffset = 0;
+  let noteTimer = null;
+  let saveHintTimer = null;
+  let revealKey = false;
+
+  let sync = { status: 'idle', at: null, error: '' };
+  let remoteInfo = null;
+  let syncing = false;
+  let syncQueued = false;
+  let syncTimer = null;
+
+  let timer = { active: false, running: false, remaining: 3600, total: 3600, label: '', endsAt: 0 };
+  let timerInterval = null;
+  let toastTimer = null;
+
+  /* ---------- Sessões e progresso ---------- */
+
+  function allSessions() {
+    const out = [];
+    PLAN.weeks.forEach(week => {
+      DAYS.forEach((day, index) => {
+        const session = week.sessions[day.key];
+        if (!session) return;
+        out.push({
+          week: week.n,
+          day: day.key,
+          dayIndex: index,
+          date: addDays(parseISO(week.start), index),
+          session,
+          key: `${week.n}-${day.key}`
+        });
+      });
+    });
+    return out;
+  }
+
+  const SESSIONS = allSessions();
+  const SESSION_INDEX = {};
+  SESSIONS.forEach(item => { SESSION_INDEX[item.key] = item; });
+
+  function recFor(key) {
+    const rec = state.done[key];
+    return rec && typeof rec === 'object' ? rec : {};
+  }
+
+  function sessionDone(key) {
+    const rec = recFor(key);
+    return !!(rec.aula && rec.q);
+  }
+
+  function counts() {
+    let aulas = 0, questoes = 0, done = 0;
+    SESSIONS.forEach(item => {
+      const rec = recFor(item.key);
+      if (rec.aula) aulas++;
+      if (rec.q) questoes++;
+      if (rec.aula && rec.q) done++;
+    });
+    return { aulas, questoes, done, total: TOTAL_SESSIONS, pct: Math.round((done / TOTAL_SESSIONS) * 100) };
+  }
+
+  function weekNumberForDate(date) {
+    return Math.round(diffDays(START, mondayOf(date)) / 7) + 1;
+  }
+
+  function weekByNumber(n) { return PLAN.weeks.find(w => w.n === n) || null; }
+
+  function weekDate(week, dayIndex) { return addDays(parseISO(week.start), dayIndex); }
+
+  function weekStats(week) {
+    let aulas = 0, questoes = 0, done = 0;
+    DAYS.forEach(day => {
+      const rec = recFor(`${week.n}-${day.key}`);
+      if (rec.aula) aulas++;
+      if (rec.q) questoes++;
+      if (rec.aula && rec.q) done++;
+    });
+    return { aulas, questoes, done };
+  }
+
+  function subjectStats(subjectId) {
+    let done = 0;
+    SESSIONS.filter(item => item.session.subject === subjectId).forEach(item => {
+      if (sessionDone(item.key)) done++;
+    });
+    return done;
+  }
+
+  function subjectSessionCount(subjectId) {
+    return SESSIONS.filter(item => item.session.subject === subjectId).length;
+  }
+
+  function countdownText() {
+    const days = diffDays(parseISO(todayISO()), EXAM);
+    if (days > 0) return `${days} dias`;
+    if (days === 0) return 'É hoje';
+    return 'Prova realizada';
+  }
+
+  /* ---------- Cabeçalho fixo ---------- */
+
+  const NAV_ITEMS = [
+    { view: 'hoje', label: 'Hoje', icon: 'sun' },
+    { view: 'semana', label: 'Semana', icon: 'calendar' },
+    { view: 'trilha', label: 'Trilha', icon: 'route' },
+    { view: 'revisoes', label: 'Revisões', icon: 'refresh' },
+    { view: 'backup', label: 'Backup', icon: 'cloud' }
+  ];
+
+  function renderNav() {
+    const rail = document.getElementById('railNav');
+    const bottom = document.getElementById('bottomNav');
+    if (rail) {
+      rail.innerHTML = NAV_ITEMS.map(item => {
+        const active = view === item.view;
+        return `<button class="nav-btn${active ? ' active' : ''}" data-action="nav" data-view="${item.view}"${active ? ' aria-current="page"' : ''}>${icon(item.icon)}<span>${item.label}</span></button>`;
+      }).join('');
+    }
+    if (bottom) {
+      bottom.innerHTML = NAV_ITEMS.map(item => {
+        const active = view === item.view;
+        return `<button data-action="nav" data-view="${item.view}" class="${active ? 'active' : ''}"${active ? ' aria-current="page"' : ''}>${icon(item.icon)}<span>${item.label}</span></button>`;
+      }).join('');
+    }
+  }
+
+  function updateChrome() {
+    const c = counts();
+    const ring = document.getElementById('ringFill');
+    const pct = document.getElementById('ringPct');
+    const hours = document.getElementById('railHours');
+    if (ring) ring.style.strokeDashoffset = String(RING_C * (1 - c.pct / 100));
+    if (pct) pct.textContent = c.pct + '%';
+    if (hours) hours.textContent = (c.aulas + c.questoes) + ' h';
+    document.querySelectorAll('[data-countdown]').forEach(el => { el.textContent = countdownText(); });
+    document.body.classList.toggle('has-dock', timer.active && !document.getElementById('focusDock').hidden);
+  }
+
+  /* ---------- Salvamento e sincronização ---------- */
+
+  function persist(options) {
+    state.updatedAt = Date.now();
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (err) {
+      toast('Não foi possível salvar neste navegador. Exporte um arquivo em Backup.', 'error');
+    }
+    updateChrome();
+    if (!(options && options.silent)) scheduleSync(3500);
+  }
+
+  function scheduleSync(delay) {
+    if (!credentials || !credentials.autoSync) return;
+    clearTimeout(syncTimer);
+    sync.status = 'pending';
+    sync.error = '';
+    syncTimer = setTimeout(() => {
+      if (credentials && credentials.autoSync) pushBackup({ silent: true });
+    }, delay || 3500);
+    if (view === 'backup') refreshSyncMessage();
+  }
+
+  function buildPayload() {
+    return {
+      app: 'zerar-edital',
+      version: 1,
+      cargo: 'Técnico em Pesquisa — IMESC (34)',
+      savedAt: new Date().toISOString(),
+      state: {
+        version: state.version,
+        done: state.done,
+        reviews: state.reviews,
+        quiz: state.quiz,
+        notes: state.notes,
+        createdAt: state.createdAt,
+        updatedAt: state.updatedAt
+      }
+    };
+  }
+
+  async function apiFetch(path, options, timeout) {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeout || 15000);
+    try {
+      return await fetch(API_ROOT + path, Object.assign({}, options, { signal: controller.signal }));
+    } finally {
+      clearTimeout(id);
+    }
+  }
+
+  async function pushBackup(options) {
+    if (!credentials) return;
+    if (syncing) { syncQueued = true; return; }
+    const payload = buildPayload();
+    const text = JSON.stringify(payload);
+    const bytes = new Blob([text]).size;
+    if (bytes > 100000) {
+      sync.status = 'error';
+      sync.error = 'O conteúdo passou do limite de 100 KB do serviço. Use o exportar arquivo.';
+      refreshSyncMessage();
+      if (!options || !options.silent) toast(sync.error, 'error');
+      return;
+    }
+    syncing = true;
+    sync.status = 'syncing';
+    sync.error = '';
+    refreshSyncMessage();
+    try {
+      const response = await apiFetch('/' + credentials.id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Bin-Key': credentials.key },
+        body: text
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json().catch(() => ({}));
+      credentials.lastSync = Date.now();
+      if (data && data.expiresAt) credentials.expiresAt = data.expiresAt;
+      saveCredentials();
+      sync.status = 'ok';
+      sync.at = credentials.lastSync;
+      sync.error = '';
+      remoteInfo = { loading: false, savedAt: new Date().toISOString(), expiresAt: credentials.expiresAt || '', error: '' };
+      remoteFetchedAt = Date.now();
+      if (view === 'backup') render();
+      if (!options || !options.silent) toast('Progresso enviado para o backup online.');
+    } catch (err) {
+      sync.status = 'error';
+      sync.error = err && err.name === 'AbortError'
+        ? 'O serviço demorou para responder. Tente novamente.'
+        : 'Não foi possível sincronizar agora. Verifique sua conexão.';
+      refreshSyncMessage();
+      if (!options || !options.silent) toast(sync.error, 'error');
+    } finally {
+      syncing = false;
+      if (syncQueued) {
+        syncQueued = false;
+        scheduleSync(1500);
+      }
+    }
+  }
+
+  async function createBackup() {
+    if (credentials) return;
+    const button = document.querySelector('[data-action="create-backup"]');
+    if (button) { button.disabled = true; button.textContent = 'Criando…'; }
+    try {
+      const response = await apiFetch('', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(buildPayload())
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      if (!data || !data.id || !data.key) throw new Error('Resposta inesperada');
+      credentials = {
+        id: data.id,
+        key: data.key,
+        url: data.url || `${API_ROOT}/${data.id}`,
+        expiresAt: data.expiresAt || '',
+        lastSync: Date.now(),
+        autoSync: true
+      };
+      saveCredentials();
+      revealKey = true;
+      sync.status = 'ok';
+      sync.at = Date.now();
+      sync.error = '';
+      toast('Backup online criado. Guarde a chave exibida na tela.');
+      render();
+    } catch (err) {
+      toast('Não foi possível criar o backup online agora. Você pode exportar um arquivo JSON em vez disso.', 'error');
+      if (button) { button.disabled = false; button.textContent = 'Criar backup online'; }
+    }
+  }
+
+  async function pullBackup() {
+    if (!credentials) return;
+    try {
+      const response = await apiFetch('/' + credentials.id, {}, 15000);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      if (!data || data.app !== 'zerar-edital' || !data.state) {
+        throw new Error('O conteúdo online não é um backup deste plano.');
+      }
+      const when = data.savedAt ? fmtDateTime(data.savedAt) : 'data desconhecida';
+      const confirmed = await askConfirm({
+        title: 'Baixar o backup online?',
+        body: `O progresso salvo online em ${when} vai substituir o que está neste navegador. O que ainda não foi enviado será perdido.`,
+        ok: 'Baixar e substituir',
+        danger: true
+      });
+      if (!confirmed) return;
+      state = sanitizeState(data.state);
+      if (credentials) credentials.autoSync = true;
+      persist({ silent: true });
+      if (credentials) {
+        credentials.lastSync = Date.now();
+        saveCredentials();
+      }
+      sync = { status: 'idle', at: null, error: '' };
+      remoteInfo = { loading: false, savedAt: data.savedAt || '', expiresAt: data.expiresAt || '', error: '' };
+      remoteFetchedAt = Date.now();
+      render();
+      toast('Progresso restaurado. Sincronização automática ligada.');
+    } catch (err) {
+      toast(err && err.message ? 'Não foi possível baixar: ' + err.message : 'Não foi possível baixar o backup.', 'error');
+    }
+  }
+
+  function normalizeBinId(value) {
+    let v = String(value || '').trim();
+    if (!v) return null;
+    if (v.includes('/')) {
+      try {
+        const url = new URL(v.startsWith('http') ? v : 'https://' + v);
+        v = url.pathname.split('/').filter(Boolean).pop() || '';
+      } catch (err) {
+        v = v.split('/').filter(Boolean).pop() || '';
+      }
+    }
+    return /^[A-Za-z0-9_-]{4,64}$/.test(v) ? v : null;
+  }
+
+  function connectBackup(idValue, keyValue) {
+    const id = normalizeBinId(idValue);
+    const key = String(keyValue || '').trim();
+    if (!id) { toast('Link ou identificador inválido. Confira o endereço do backup.', 'error'); return; }
+    if (key.length < 8) { toast('Chave inválida. Ela é longa e foi exibida quando o backup foi criado.', 'error'); return; }
+    credentials = {
+      id,
+      key,
+      url: `${API_ROOT}/${id}`,
+      expiresAt: '',
+      lastSync: 0,
+      autoSync: false
+    };
+    saveCredentials();
+    sync = { status: 'idle', at: null, error: '' };
+    remoteInfo = null;
+    toast('Backup conectado. Baixe os dados online antes de continuar a estudar aqui.');
+    render();
+  }
+
+  function disconnectBackup() {
+    if (!credentials) return;
+    askConfirm({
+      title: 'Desconectar este backup?',
+      body: 'O arquivo continua no serviço online. Para voltar a usá-lo, você precisará do link e da chave. Este navegador para de sincronizar automaticamente.',
+      ok: 'Desconectar'
+    }).then(confirmed => {
+      if (!confirmed) return;
+      credentials = null;
+      revealKey = false;
+      sync = { status: 'idle', at: null, error: '' };
+      remoteInfo = null;
+      saveCredentials();
+      render();
+      toast('Backup online desconectado deste navegador.');
+    });
+  }
+
+  /* ---------- Citações ---------- */
+
+  function quoteForToday() {
+    const base = Math.abs(diffDays(new Date(2020, 0, 1), parseISO(todayISO())));
+    return PLAN.quotes[(base + quoteOffset) % PLAN.quotes.length];
+  }
+
+  /* ---------- Ações de estudo ---------- */
+
+  function togglePart(key, part) {
+    if (!state.done[key] || typeof state.done[key] !== 'object') {
+      state.done[key] = { aula: false, q: false, doneAt: null };
+    }
+    const rec = state.done[key];
+    const now = Date.now();
+    rec[part] = !rec[part];
+    if (part === 'aula') rec.aulaAt = rec[part] ? now : null;
+    if (part === 'q') rec.qAt = rec[part] ? now : null;
+    const wasDone = !!rec.doneAt;
+    if (rec.aula && rec.q) {
+      if (!rec.doneAt) rec.doneAt = now;
+    } else {
+      rec.doneAt = null;
+      delete state.reviews[`${key}-r1`];
+      delete state.reviews[`${key}-r2`];
+    }
+    persist();
+    render();
+    if (rec.doneAt && !wasDone) {
+      toast('Sessão concluída. Revisões de 7 e 30 dias agendadas.');
+    }
+  }
+
+  function changeQuiz(key, delta, target) {
+    const current = typeof state.quiz[key] === 'number' ? state.quiz[key] : (delta > 0 ? 0 : 0);
+    state.quiz[key] = clamp(current + delta, 0, target);
+    persist();
+    render();
+  }
+
+  function buildWeekNumber() { return clamp(weekNumberForDate(parseISO(selectedISO)), 1, TOTAL_WEEKS); }
+
+  function navigate(nextView) {
+    if (view === nextView) {
+      if (nextView === 'hoje') selectedISO = todayISO();
+      if (nextView === 'semana') weekCursor = buildWeekNumber();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (nextView === 'hoje') selectedISO = clampISO(selectedISO);
+    if (nextView === 'semana') weekCursor = buildWeekNumber();
+    if (location.hash === '#' + nextView) {
+      view = nextView;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      location.hash = nextView;
+    }
+  }
+
+  function clampISO(value) {
+    const d = parseISO(value);
+    if (d < START) return isoOf(START);
+    if (d > END) return isoOf(END);
+    return value;
+  }
+
+  function shiftDay(delta) {
+    const next = addDays(parseISO(selectedISO), delta);
+    if (next < START || next > END) return;
+    selectedISO = isoOf(next);
+    weekCursor = buildWeekNumber();
+    render();
+  }
+
+  function goToDate(date) {
+    selectedISO = clampISO(isoOf(date));
+    weekCursor = buildWeekNumber();
+    view = 'hoje';
+    if (location.hash !== '#hoje') {
+      location.hash = 'hoje';
+    } else {
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  /* ---------- Renderização ---------- */
+
+  function render() {
+    renderNav();
+    if (view === 'hoje') app.innerHTML = renderToday();
+    else if (view === 'semana') app.innerHTML = renderWeek();
+    else if (view === 'trilha') app.innerHTML = renderTrail();
+    else if (view === 'revisoes') app.innerHTML = renderReviews();
+    else if (view === 'backup') app.innerHTML = renderBackup();
+    else app.innerHTML = renderToday();
+    updateChrome();
+    const item = NAV_ITEMS.find(i => i.view === view);
+    document.title = `${item ? item.label : 'Hoje'} · Zerar o Edital`;
+    if (view === 'backup') {
+      updateRemoteLine();
+      maybeFetchRemote();
+    }
+  }
+
+  function renderToday() {
+    const date = parseISO(selectedISO);
+    const isToday = selectedISO === todayISO();
+    const inPlan = date >= START && date <= END;
+    const weekNumber = weekNumberForDate(date);
+    const week = inPlan ? weekByNumber(weekNumber) : null;
+    const isWeekday = date.getDay() >= 1 && date.getDay() <= 5;
+    const dayKey = isWeekday ? DAY_KEYS[date.getDay() - 1] : null;
+    const session = week && dayKey ? week.sessions[dayKey] : null;
+    const key = week && dayKey ? `${week.n}-${dayKey}` : null;
+    const c = counts();
+    const atStart = selectedISO === isoOf(START);
+    const atEnd = selectedISO === isoOf(END);
+
+    let html = `
+      <header class="view-head">
+        <div class="today-title">
+          <div class="day-controls">
+            <button class="icon-btn" data-action="day-prev" aria-label="Dia anterior"${atStart ? ' disabled' : ''}>${icon('left')}</button>
+            <p class="eyebrow"><span class="date-full">${fmtLongDate(date)}</span><span class="date-short">${fmtCompactDate(date)}</span>${isToday ? ' · hoje' : ''}</p>
+            <button class="icon-btn" data-action="day-next" aria-label="Próximo dia"${atEnd ? ' disabled' : ''}>${icon('right')}</button>
+          </div>
+          <h1>${week ? `Semana ${pad2(week.n)} <span class="h1-sub">de ${TOTAL_WEEKS}</span>` : 'Fora do plano'}</h1>
+          <p class="head-sub">${week ? `${fmtRange(week.start, isoOf(weekDate(week, 4)))} · ${c.done} de ${c.total} sessões concluídas` : `O plano vai de ${fmtDate(START)} a ${fmtDate(END)}`}</p>
+          ${!isToday ? '<div class="head-actions"><button class="link-btn" data-action="day-today">Voltar para hoje</button></div>' : ''}
+        </div>
+        ${week ? weekMeter(week) : ''}
+      </header>
+      ${inPlan ? quoteCard() : ''}
+      ${inPlan ? holidayNotice(selectedISO) : ''}
+    `;
+
+    if (!inPlan) {
+      html += outOfPlanCard(date);
+    } else if (!session) {
+      html += restCard(date);
+    } else {
+      html += sessionCard(week, dayKey, session, key);
+    }
+    return html;
+  }
+
+  function weekMeter(week) {
+    const st = weekStats(week);
+    return `
+      <div class="week-meter">
+        <span class="eyebrow">Nesta semana</span>
+        <div class="week-meter-dots">
+          ${DAYS.map((day, index) => {
+            const date = weekDate(week, index);
+            const rec = recFor(`${week.n}-${day.key}`);
+            const done = rec.aula && rec.q;
+            const partial = (rec.aula || rec.q) && !done;
+            const selected = isoOf(date) === selectedISO;
+            return `<button class="meter-dot${done ? ' done' : partial ? ' partial' : ''}${selected ? ' selected' : ''}" data-action="open-day" data-date="${isoOf(date)}" title="${day.label} · ${esc(week.sessions[day.key].title)}" aria-label="${day.label}, ${esc(week.sessions[day.key].title)}${done ? ', concluída' : ''}">${day.short}</button>`;
+          }).join('')}
+        </div>
+        <small>${st.done} de 5 concluídas</small>
+      </div>`;
+  }
+
+  function quoteCard() {
+    const q = quoteForToday();
+    return `
+      <figure class="quote">
+        <blockquote>${esc(q.text)}</blockquote>
+        <figcaption>${esc(q.author)} <span class="quote-source">${esc(q.source)}</span></figcaption>
+        <button class="quote-next" data-action="quote-next">outra frase</button>
+      </figure>`;
+  }
+
+  function holidayNotice(iso) {
+    const holiday = PLAN.holidays && PLAN.holidays[iso];
+    if (!holiday) return '';
+    return `
+      <div class="alert warn holiday-alert">
+        ${icon('info')}<span><strong>${esc(holiday.nome)}.</strong> ${esc(holiday.nota)}</span>
+      </div>`;
+  }
+
+  function sessionCard(week, dayKey, session, key) {
+    const subject = SUBJECTS[session.subject];
+    const rec = recFor(key);
+    const done = rec.aula && rec.q;
+    const questions = session.questions;
+    const quiz = typeof state.quiz[key] === 'number' ? state.quiz[key] : null;
+    const pct = quiz == null ? null : Math.round((quiz / questions) * 100);
+    const accClass = pct == null ? '' : pct >= 70 ? '' : pct >= 50 ? 'mid' : 'low';
+    const dayLabel = DAYS.find(d => d.key === dayKey).label;
+    const status = done ? 'Concluída' : (rec.aula || rec.q) ? 'Em andamento' : 'Sessão de ' + dayLabel.toLowerCase();
+    const completedAt = rec.doneAt ? new Date(rec.doneAt) : null;
+    const reviewLine = completedAt
+      ? `Revisões em ${fmtDate(addDays(completedAt, 7))} e ${fmtDate(addDays(completedAt, 30))}.`
+      : 'As revisões de 7 e 30 dias já estão agendadas.';
+    const notes = state.notes[key] || '';
+
+    return `
+      <article class="session" style="--c:${subject.cor}">
+        <div class="session-stripe"></div>
+        <div class="session-body">
+          <div class="session-top">
+            <span class="subject-line"><span class="subject-dot"></span>${esc(subject.nome)}<span class="subject-area">${esc(subject.area)}</span></span>
+            <span class="status-pill${done ? ' is-done' : ''}">${status}</span>
+          </div>
+          <h2>${esc(session.title)}</h2>
+          <p class="session-objective">${esc(session.objective)}</p>
+          <div class="tags">${session.edital.map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div>
+          ${session.note ? `<p class="session-note">${icon('info')}<span>${esc(session.note)}</span></p>` : ''}
+
+          <div class="blocks">
+            <section class="block${rec.aula ? ' is-done' : ''}">
+              <div class="block-head">
+                <span class="block-kicker">Bloco 1 · <strong>Aula</strong></span>
+                <span class="block-time">60 min</span>
+              </div>
+              <ol class="focus-list">
+                ${session.focus.map((focus, index) => `<li><span class="focus-num">${index + 1}</span><span>${esc(focus)}</span></li>`).join('')}
+              </ol>
+              <div class="block-actions">
+                <button class="btn-check${rec.aula ? ' is-on' : ''}" data-action="toggle" data-key="${key}" data-part="aula" aria-pressed="${!!rec.aula}">
+                  <span class="check-box">✓</span>${rec.aula ? 'Aula concluída' : 'Marcar aula'}
+                </button>
+                <button class="btn-focus" data-action="focus-start" data-minutes="60" data-label="Aula · ${esc(session.title)}">${icon('play')} Foco</button>
+              </div>
+            </section>
+
+            <section class="block${rec.q ? ' is-done' : ''}">
+              <div class="block-head">
+                <span class="block-kicker">Bloco 2 · <strong>Questões</strong></span>
+                <span class="block-time">60 min</span>
+              </div>
+              <p class="q-copy">Resolva ${questions} questões deste tema sem consultar. Depois corrija e registre os acertos.</p>
+              <div class="quiz">
+                <span class="quiz-label">Acertos</span>
+                <div class="stepper">
+                  <button data-action="quiz-minus" data-key="${key}" data-target="${questions}" aria-label="Diminuir um acerto">−</button>
+                  <strong>${quiz == null ? '—' : quiz}<small>/ ${questions}</small></strong>
+                  <button data-action="quiz-plus" data-key="${key}" data-target="${questions}" aria-label="Aumentar um acerto">+</button>
+                </div>
+                ${pct == null ? '' : `<span class="acc ${accClass}">${pct}%</span>`}
+              </div>
+              <div class="block-actions">
+                <button class="btn-check${rec.q ? ' is-on' : ''}" data-action="toggle" data-key="${key}" data-part="q" aria-pressed="${!!rec.q}">
+                  <span class="check-box">✓</span>${rec.q ? 'Questões concluídas' : 'Marcar questões'}
+                </button>
+                <button class="btn-focus" data-action="focus-start" data-minutes="60" data-label="Questões · ${esc(session.title)}">${icon('play')} Foco</button>
+              </div>
+            </section>
+          </div>
+
+          ${done ? `<div class="session-complete">${icon('check')}<div><strong>Sessão concluída.</strong> <span>${reviewLine}</span></div></div>` : ''}
+
+          <div class="notes">
+            <div class="notes-head">
+              <label for="note-${key}">Anotações do dia</label>
+              <span class="save-hint" data-save-hint>Salvo automaticamente</span>
+            </div>
+            <textarea id="note-${key}" data-note="${key}" placeholder="O que ficou claro, o que travou, o que precisa voltar...">${esc(notes)}</textarea>
+          </div>
+
+          <details class="method">
+            <summary>Como estudar esta sessão</summary>
+            <ol>
+              <li><strong>Aula · 60 min.</strong> Estude o conteúdo com o caderno aberto. Ao terminar, feche o material e explique o tema em voz alta, como se ensinasse alguém.</li>
+              <li><strong>Questões · 60 min.</strong> Resolva a lista sem consultar. Marque as que travarem e só depois volte ao material.</li>
+              <li><strong>Correção.</strong> Registre os acertos, anote o motivo de cada erro e escreva uma frase sobre o que precisa rever.</li>
+            </ol>
+          </details>
+        </div>
+      </article>`;
+  }
+
+  function restCard(date) {
+    const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+    let next = null;
+    for (let i = 1; i <= 14; i++) {
+      const candidate = addDays(date, i);
+      if (candidate < START || candidate > END) continue;
+      const wd = candidate.getDay();
+      if (wd < 1 || wd > 5) continue;
+      const week = weekByNumber(weekNumberForDate(candidate));
+      if (!week) continue;
+      const dayKey = DAY_KEYS[wd - 1];
+      if (!week.sessions[dayKey]) continue;
+      next = { date: candidate, session: week.sessions[dayKey] };
+      break;
+    }
+    const due = dueReviewsCount();
+    return `
+      <div class="rest-card">
+        <span class="eyebrow">${isWeekend ? 'Fim de semana' : 'Dia sem sessão'}</span>
+        <h2>${isWeekend ? 'Dia de respirar.' : 'Sem sessão neste dia.'}</h2>
+        <p>O plano tem cinco sessões por semana, uma por matéria. Descansar também faz parte da constância: volte no próximo dia com a cabeça inteira.</p>
+        ${due > 0 ? `<p class="rest-review-hint">Há ${due} ${due === 1 ? 'revisão vencida' : 'revisões vencidas'}. Se quiser adiantar, elas estão em <button class="link-btn" data-action="nav" data-view="revisoes">Revisões</button>.</p>` : ''}
+        ${next ? `<div class="next-session">
+          <div class="ns-info">
+            <span class="eyebrow">Próxima sessão · ${fmtLongDate(next.date)}</span>
+            <strong>${esc(next.session.title)}</strong>
+            <small>${esc(SUBJECTS[next.session.subject].nome)}</small>
+          </div>
+          <button class="btn btn-ink" data-action="open-day" data-date="${isoOf(next.date)}">Abrir sessão</button>
+        </div>` : ''}
+      </div>`;
+  }
+
+  function outOfPlanCard(date) {
+    const before = date < START;
+    return `
+      <div class="rest-card">
+        <span class="eyebrow">Fora do período do plano</span>
+        <h2>${before ? 'O plano ainda não começou.' : 'O plano terminou.'}</h2>
+        <p>${before
+          ? `A primeira sessão é ${fmtLongDate(START)}. Até lá, use o tempo para organizar o material e o local de estudo.`
+          : `A prova é em ${fmtLongDate(EXAM)}. Volte às revisões e às questões erradas; não comece conteúdo novo.`}</p>
+        <div class="btn-row" style="margin-top:18px">
+          <button class="btn btn-ink" data-action="open-day" data-date="${before ? PLAN.meta.inicio : PLAN.meta.fim}">${before ? 'Ir para a primeira sessão' : 'Ir para a última semana'}</button>
+          <button class="btn btn-line" data-action="day-today">Voltar para hoje</button>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- Tela da semana ---------- */
+
+  function renderWeek() {
+    const week = weekByNumber(weekCursor);
+    if (!week) return '<div class="empty"><strong>Semana não encontrada.</strong>Use o menu para voltar ao plano.</div>';
+    const st = weekStats(week);
+    const range = fmtRange(week.start, isoOf(weekDate(week, 4)));
+    const current = buildWeekNumber();
+
+    return `
+      <header class="view-head">
+        <div>
+          <p class="eyebrow">Planejamento semanal</p>
+          <h1>Semana ${pad2(week.n)} <span class="h1-sub">de ${TOTAL_WEEKS}</span></h1>
+          <p class="head-sub">${range} · ${st.done} de 5 sessões concluídas</p>
+          ${week.n !== current ? '<div class="head-actions"><button class="link-btn" data-action="week-today">Voltar para a semana atual</button></div>' : ''}
+        </div>
+        <div class="week-head-right">
+          <button class="icon-btn" data-action="week-prev" aria-label="Semana anterior"${week.n <= 1 ? ' disabled' : ''}>${icon('left')}</button>
+          <button class="icon-btn" data-action="week-next" aria-label="Próxima semana"${week.n >= TOTAL_WEEKS ? ' disabled' : ''}>${icon('right')}</button>
+        </div>
+      </header>
+
+      <div class="week-summary">
+        <div class="week-segments" aria-hidden="true">
+          ${DAYS.map(day => {
+            const rec = recFor(`${week.n}-${day.key}`);
+            const done = rec.aula && rec.q;
+            const partial = (rec.aula || rec.q) && !done;
+            return `<span class="week-seg${done ? ' done' : partial ? ' partial' : ''}"></span>`;
+          }).join('')}
+        </div>
+        <div class="week-summary-text"><strong>${st.done}/5 completas</strong> <span>· ${st.aulas} ${st.aulas === 1 ? 'aula' : 'aulas'} · ${st.questoes} ${st.questoes === 1 ? 'lista' : 'listas'}</span></div>
+      </div>
+
+      <div class="week-list">
+        ${DAYS.map((day, index) => weekRow(week, day, index)).join('')}
+      </div>
+
+      <div class="week-note">
+        <span>Fim de semana livre.</span>
+        ${dueReviewsCount() > 0
+          ? `<span>${dueReviewsCount()} ${dueReviewsCount() === 1 ? 'revisão esperando' : 'revisões esperando'} em Revisões.</span>`
+          : '<span>As revisões aparecem automaticamente depois que você conclui uma sessão.</span>'}
+      </div>`;
+  }
+
+  function weekRow(week, day, index) {
+    const session = week.sessions[day.key];
+    const subject = SUBJECTS[session.subject];
+    const key = `${week.n}-${day.key}`;
+    const rec = recFor(key);
+    const date = weekDate(week, index);
+    const isToday = isoOf(date) === todayISO();
+    const done = rec.aula && rec.q;
+    const quiz = typeof state.quiz[key] === 'number' ? state.quiz[key] : null;
+    const url = isoOf(date);
+
+    return `
+      <article class="week-row${isToday ? ' is-today' : ''}${done ? ' is-done' : ''}" style="--c:${subject.cor}">
+        <button class="row-main" data-action="open-day" data-date="${url}">
+          <span class="when"><strong>${day.label}</strong><span>${fmtShortDate(date)}</span></span>
+          <span class="row-info">
+            <span class="subject-mini">${esc(subject.curto)}</span>
+            <span class="row-title">${esc(session.title)}${isToday ? '<span class="today-flag">hoje</span>' : ''}</span>
+          </span>
+        </button>
+        <div class="toggles">
+          <button class="toggle${rec.aula ? ' on' : ''}" data-action="toggle" data-key="${key}" data-part="aula" aria-pressed="${!!rec.aula}">Aula</button>
+          <button class="toggle${rec.q ? ' on' : ''}" data-action="toggle" data-key="${key}" data-part="q" aria-pressed="${!!rec.q}">Questões</button>
+        </div>
+        <span class="quiz-chip${quiz == null ? ' is-empty' : ''}" title="Acertos registrados">${quiz == null ? '—' : `${quiz}/${session.questions}`}</span>
+        <button class="icon-btn" data-action="open-day" data-date="${url}" aria-label="Abrir sessão de ${esc(session.title)}">${icon('right')}</button>
+      </article>`;
+  }
+
+  /* ---------- Revisões espaçadas ---------- */
+
+  function buildReviews() {
+    const list = [];
+    SESSIONS.forEach(item => {
+      const rec = recFor(item.key);
+      if (!rec.doneAt) return;
+      const completed = new Date(rec.doneAt);
+      if (isNaN(completed.getTime())) return;
+      [7, 30].forEach((days, index) => {
+        const id = `${item.key}-r${index + 1}`;
+        const doneAt = typeof state.reviews[id] === 'number' ? state.reviews[id] : null;
+        list.push({
+          id,
+          due: addDays(completed, days),
+          days,
+          item,
+          doneAt
+        });
+      });
+    });
+    return list.sort((a, b) => a.due - b.due);
+  }
+
+  function dueReviews() {
+    const today = parseISO(todayISO());
+    return buildReviews().filter(review => !review.doneAt && review.due <= today);
+  }
+
+  function dueReviewsCount() { return dueReviews().length; }
+
+  function renderReviews() {
+    const all = buildReviews();
+    const today = parseISO(todayISO());
+    const pending = all.filter(r => !r.doneAt);
+    const due = pending.filter(r => r.due <= today);
+    const overdue = due.filter(r => r.due < today);
+    const dueToday = due.filter(r => diffDays(r.due, today) === 0);
+    const upcoming = pending.filter(r => r.due > today && diffDays(today, r.due) <= 14);
+    const completed = all.filter(r => r.doneAt).sort((a, b) => b.doneAt - a.doneAt);
+    const simulations = SESSIONS.filter(item => /simulado/i.test(item.session.title));
+
+    return `
+      <header class="view-head">
+        <div>
+          <p class="eyebrow">Memória de longo prazo</p>
+          <h1>Revisões espaçadas</h1>
+          <p class="head-sub">Depois que você conclui uma sessão, o plano agenda duas revisões: em 7 e em 30 dias.</p>
+        </div>
+      </header>
+
+      <div class="stats-row">
+        <div class="stat hot"><strong>${overdue.length}</strong><span>Atrasadas</span></div>
+        <div class="stat"><strong>${dueToday.length}</strong><span>Para hoje</span></div>
+        <div class="stat"><strong>${upcoming.length}</strong><span>Próximos 14 dias</span></div>
+        <div class="stat"><strong>${completed.length}</strong><span>Feitas</span></div>
+      </div>
+
+      ${all.length === 0 ? `
+        <div class="empty" style="margin-bottom:26px">
+          <strong>Ainda não há revisões.</strong>
+          Elas aparecem aqui quando você conclui a aula e as questões de uma sessão.
+          <div style="margin-top:10px"><button class="btn btn-ink" data-action="nav" data-view="hoje">Ir para a sessão de hoje</button></div>
+        </div>` : ''}
+
+      ${all.length > 0 ? `
+      <section class="review-group">
+        <h2>Para fazer agora</h2>
+        <p class="group-sub">${due.length === 0 ? 'Nada vencido. Siga o dia de hoje.' : `${due.length} ${due.length === 1 ? 'revisão acumulada' : 'revisões acumuladas'} — comece pelas mais antigas.`}</p>
+        ${due.length === 0
+          ? '<div class="empty"><strong>Em dia.</strong>As revisões vencidas aparecerão aqui na data certa.</div>'
+          : `<div class="review-list">${due.map(review => reviewRow(review, today)).join('')}</div>`}
+      </section>` : ''}
+
+      ${upcoming.length > 0 ? `
+        <section class="review-group">
+          <h2>Próximos 14 dias</h2>
+          <p class="group-sub">Você pode adiantar uma revisão, mas não precisa.</p>
+          <div class="review-list">${upcoming.map(review => reviewRow(review, today)).join('')}</div>
+        </section>` : ''}
+
+      ${completed.length > 0 ? `
+        <details class="history">
+          <summary>Revisões concluídas · ${completed.length}</summary>
+          <div class="review-list">${completed.slice(0, 24).map(review => reviewRow(review, today, true)).join('')}</div>
+        </details>` : ''}
+
+      <section class="review-group" style="margin-top:30px">
+        <h2>Simulados do plano</h2>
+        <p class="group-sub">Seis oportunidades de medir o ritmo antes da prova.</p>
+        <div class="sim-list">
+          ${simulations.map(item => {
+            const rec = recFor(item.key);
+            const done = rec.aula && rec.q;
+            const partial = !done && (rec.aula || rec.q);
+            return `<div class="sim-row" style="--c:${SUBJECTS[item.session.subject].cor}">
+              <span class="sim-date">${fmtDate(item.date)}</span>
+              <div class="sim-main">
+                <strong>${esc(item.session.title)}</strong>
+                <small>${esc(SUBJECTS[item.session.subject].nome)} · Semana ${pad2(item.week)}</small>
+              </div>
+              <span class="sim-status${done ? ' ok' : ''}">${done ? 'Concluído' : partial ? 'Em andamento' : 'Pendente'}</span>
+              <button class="btn-sm" data-action="open-day" data-date="${isoOf(item.date)}">Abrir</button>
+            </div>`;
+          }).join('')}
+        </div>
+      </section>`;
+  }
+
+  function reviewRow(review, today, completed) {
+    const item = review.item;
+    const subject = SUBJECTS[item.session.subject];
+    const isDone = typeof review.doneAt === 'number';
+    const isOverdue = !completed && review.due < today;
+    const dueText = completed
+      ? `feita em ${fmtDate(review.doneAt)}`
+      : isOverdue
+        ? `venceu ${fmtRelativeDays(review.due)}`
+        : `vence ${fmtRelativeDays(review.due)}`;
+    const task = review.days === 7
+      ? 'Refaça 5 questões e releia as anotações.'
+      : 'Refaça 10 questões e explique o tema em voz alta.';
+
+    return `
+      <div class="review-row${isOverdue ? ' overdue' : ''}" style="--c:${subject.cor}">
+        <div class="review-when">
+          <strong>${fmtDate(review.due)}</strong>
+          <span>${dueText}</span>
+        </div>
+        <div class="review-main">
+          <span class="subject-mini">${esc(subject.curto)} · revisão de ${review.days} dias</span>
+          <strong>${esc(item.session.title)}</strong>
+          <small>Semana ${pad2(item.week)} · ${task}</small>
+        </div>
+        <div class="review-actions">
+          ${isDone
+            ? `<button class="btn-sm" data-action="review-undo" data-id="${review.id}">Desfazer</button>`
+            : `<button class="btn-sm done" data-action="review-done" data-id="${review.id}">Concluir revisão</button>`}
+        </div>
+      </div>`;
+  }
+
+  /* ---------- Trilha do edital ---------- */
+
+  function renderTrail() {
+    const c = counts();
+    const subjects = trailFilter === 'all'
+      ? PLAN.subjects
+      : PLAN.subjects.filter(subject => subject.id === trailFilter);
+    const completedReviews = Object.keys(state.reviews).filter(key => typeof state.reviews[key] === 'number').length;
+
+    return `
+      <header class="view-head">
+        <div>
+          <p class="eyebrow">Cobertura do edital · Anexo V</p>
+          <h1>A trilha completa</h1>
+          <p class="head-sub">${TOTAL_SESSIONS} sessões · ${TOTAL_WEEKS} semanas · 5 frentes de estudo.</p>
+        </div>
+      </header>
+
+      <div class="stats-row">
+        <div class="stat"><strong>${c.pct}%</strong><span>Do plano</span></div>
+        <div class="stat"><strong>${c.done}</strong><span>Sessões feitas</span></div>
+        <div class="stat"><strong>${c.aulas + c.questoes} h</strong><span>De estudo</span></div>
+        <div class="stat"><strong>${completedReviews}</strong><span>Revisões feitas</span></div>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filtrar por matéria">
+        <button class="chip${trailFilter === 'all' ? ' active' : ''}" data-action="trail-filter" data-filter="all" aria-pressed="${trailFilter === 'all'}">Todas <small>${TOTAL_SESSIONS}</small></button>
+        ${PLAN.subjects.map(subject => `<button class="chip${trailFilter === subject.id ? ' active' : ''}" data-action="trail-filter" data-filter="${subject.id}" aria-pressed="${trailFilter === subject.id}">${esc(subject.curto)} <small>${subjectSessionCount(subject.id)}</small></button>`).join('')}
+      </div>
+
+      ${subjects.map(subject => {
+        const total = subjectSessionCount(subject.id);
+        const done = subjectStats(subject.id);
+        const items = SESSIONS.filter(item => item.session.subject === subject.id);
+        return `
+          <section class="subject-card" style="--c:${subject.cor}">
+            <header class="subject-head">
+              <h2><span class="subject-dot"></span>${esc(subject.nome)}</h2>
+              <div class="subject-progress">
+                <div class="mini-bar"><span style="width:${Math.round((done / total) * 100)}%"></span></div>
+                <small>${done}/${total}</small>
+              </div>
+            </header>
+            <div class="trail-list">
+              ${items.map(item => trailRow(item)).join('')}
+            </div>
+          </section>`;
+      }).join('')}
+
+      <p class="trail-count-note">As semanas 17 a 19 são de revisão, reta final e simulados. Elas consolidam o conteúdo e também contam como sessões do plano.</p>`;
+  }
+
+  function trailRow(item) {
+    const rec = recFor(item.key);
+    const subject = SUBJECTS[item.session.subject];
+    const day = DAYS.find(d => d.key === item.day);
+    return `
+      <button class="trail-row" data-action="open-day" data-date="${isoOf(item.date)}" title="Abrir ${esc(item.session.title)}">
+        <span class="trail-week">${pad2(item.week)}</span>
+        <span class="trail-info">
+          <span class="trail-title">${esc(item.session.title)}</span>
+          <span class="trail-sub">${day.label} · ${fmtShortDate(item.date)} · ${esc(item.session.edital.join(' · '))}</span>
+        </span>
+        <span class="trail-status" aria-label="Aula ${rec.aula ? 'feita' : 'pendente'}, questões ${rec.q ? 'feitas' : 'pendentes'}">
+          <span class="sq${rec.aula ? ' on' : ''}" title="Aula ${rec.aula ? 'feita' : 'pendente'}">A</span>
+          <span class="sq${rec.q ? ' on' : ''}" title="Questões ${rec.q ? 'feitas' : 'pendentes'}">Q</span>
+        </span>
+        <span class="trail-arrow" style="color:${subject.cor}">→</span>
+      </button>`;
+  }
+
+  /* ---------- Tela de backup ---------- */
+
+  let remoteFetchedAt = 0;
+
+  function syncStateInfo() {
+    if (!credentials) return { dot: '', text: 'Backup não configurado' };
+    if (sync.status === 'syncing') return { dot: 'pending', text: 'Sincronizando…' };
+    if (sync.status === 'pending') return { dot: 'pending', text: 'Alterações aguardando envio' };
+    if (sync.status === 'error') return { dot: 'error', text: 'Falha na última sincronização' };
+    if (!credentials.autoSync) {
+      if (!credentials.lastSync) return { dot: '', text: 'Conectado. Baixe os dados online para começar' };
+      return { dot: '', text: 'Sincronização automática desligada' };
+    }
+    if (credentials.lastSync) return { dot: 'ok', text: 'Sincronizado em ' + fmtDateTimeShort(credentials.lastSync) };
+    return { dot: '', text: 'Conectado, aguardando o primeiro envio' };
+  }
+
+  function refreshSyncMessage() {
+    const info = syncStateInfo();
+    const dot = document.getElementById('syncDot');
+    const dotAlt = document.getElementById('syncDotAlt');
+    const label = document.getElementById('syncLabel');
+    const msg = document.getElementById('syncMsg');
+    if (dot) dot.className = 'status-dot ' + info.dot;
+    if (dotAlt) dotAlt.className = 'status-dot ' + info.dot;
+    if (label) label.textContent = info.text;
+    if (msg) {
+      msg.textContent = sync.error || '';
+      msg.className = 'sync-msg' + (sync.error ? ' error' : '');
+      msg.style.display = sync.error ? 'block' : 'none';
+    }
+  }
+
+  async function maybeFetchRemote() {
+    if (!credentials) { remoteInfo = null; return; }
+    if (remoteInfo && remoteInfo.loading) return;
+    const now = Date.now();
+    if (remoteFetchedAt && now - remoteFetchedAt < 60000) return;
+    remoteFetchedAt = now;
+    remoteInfo = { loading: true, savedAt: '', expiresAt: '', error: '' };
+    updateRemoteLine();
+    try {
+      const response = await apiFetch('/' + credentials.id, {}, 12000);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      if (!data || data.app !== 'zerar-edital') throw new Error('conteúdo desconhecido');
+      remoteInfo = { loading: false, savedAt: data.savedAt || '', expiresAt: data.expiresAt || '', error: '' };
+    } catch (err) {
+      remoteInfo = { loading: false, savedAt: '', expiresAt: '', error: 'Não foi possível ler o backup online agora.' };
+    }
+    updateRemoteLine();
+  }
+
+  function updateRemoteLine() {
+    const el = document.getElementById('remoteInfo');
+    if (!el) return;
+    if (!remoteInfo || remoteInfo.loading) { el.textContent = 'Consultando o backup online…'; return; }
+    if (remoteInfo.error) { el.textContent = remoteInfo.error; return; }
+    el.textContent = remoteInfo.savedAt
+      ? 'No online: ' + fmtDateTime(remoteInfo.savedAt) + '.'
+      : 'O backup online está vazio.';
+  }
+
+  function fmtDateValue(value) {
+    if (!value) return '—';
+    const d = new Date(value);
+    return isNaN(d.getTime()) ? '—' : FMT_DATE.format(d);
+  }
+
+  function renderBackup() {
+    const info = syncStateInfo();
+    const connected = !!credentials;
+    const maskedKey = connected
+      ? (revealKey ? credentials.key : '••••••••' + credentials.key.slice(-4))
+      : '';
+
+    return `
+      <header class="view-head">
+        <div>
+          <p class="eyebrow">Contra acidentes e troca de aparelho</p>
+          <h1>Backup e segurança</h1>
+          <p class="head-sub">O progresso fica no navegador. O backup online e o arquivo JSON existem para você nunca recomeçar.</p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-head"><h2>Neste navegador</h2><span class="status-dot ok"></span></div>
+          <p>Salvo automaticamente a cada marcação. Não precisa clicar em salvar.</p>
+          <dl class="kv">
+            <div><dt>Último salvamento</dt><dd>${fmtDateTimeShort(state.updatedAt)}</dd></div>
+            <div><dt>Sessões concluídas</dt><dd>${counts().done} de ${TOTAL_SESSIONS}</dd></div>
+            <div><dt>Anotações</dt><dd>${Object.keys(state.notes).filter(k => state.notes[k]).length}</dd></div>
+          </dl>
+          <div class="alert">${icon('info')}<span>Limpar os dados do navegador apaga este progresso. Mantenha o arquivo no mesmo lugar: o navegador associa o progresso ao endereço dele. Por isso, tenha também um backup online ou um arquivo exportado.</span></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Backup online</h2><span class="status-dot ${connected ? info.dot : ''}" id="syncDot"></span></div>
+          <p>${connected ? 'Um cofre pequeno, guardado online e atualizado pelo próprio plano.' : 'Crie um cofre online em 10 segundos, sem cadastro.'}</p>
+
+          ${!connected ? `
+            <div class="btn-row" style="margin-bottom:12px">
+              <button class="btn btn-ink" data-action="create-backup">${icon('cloud')} Criar backup online</button>
+            </div>
+            <p class="sync-msg" style="margin-top:0">O serviço é o jsonstorage.com. O link expira após 30 dias sem uso — cada envio renova o prazo.</p>
+            <div class="alert warn">${icon('info')}<span>O link do backup é público para quem o tiver. Não escreva dados sensíveis nas anotações. Guarde a chave que aparecer na tela.</span></div>
+
+            <div class="howto" style="border-top:1px dashed var(--line-strong);margin-top:16px;padding-top:14px">
+              <span class="eyebrow" style="margin-bottom:8px">Já tem um backup?</span>
+              <form id="connectForm">
+                <div class="field">
+                  <label for="binId">Link ou identificador</label>
+                  <input id="binId" name="binId" type="text" placeholder="https://jsonstorage.com/..." autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="binKey">Chave secreta</label>
+                  <input id="binKey" name="binKey" type="password" placeholder="cole a chave aqui" autocomplete="off">
+                </div>
+                <button class="btn btn-line" type="submit">Conectar este navegador</button>
+              </form>
+            </div>
+          ` : `
+            <div class="status-line" style="margin-bottom:12px"><span class="status-dot ${info.dot}" id="syncDotAlt"></span><span id="syncLabel">${info.text}</span></div>
+            <dl class="kv">
+              <div><dt>Última sincronização</dt><dd>${credentials.lastSync ? fmtDateTimeShort(credentials.lastSync) : 'ainda não enviado'}</dd></div>
+              <div><dt>Expira em</dt><dd>${fmtDateValue(credentials.expiresAt)}</dd></div>
+              <div><dt>Serviço</dt><dd>jsonstorage.com</dd></div>
+            </dl>
+            <p class="sync-msg" id="remoteInfo">Consultando o backup online…</p>
+
+            <div class="credentials">
+              <span class="eyebrow">Credenciais do backup</span>
+              <div class="cred-row"><span>Link</span><code title="${esc(credentials.url)}">${esc(credentials.url)}</code><button data-action="copy-url" type="button">copiar</button></div>
+              <div class="cred-row"><span>Chave</span><code>${esc(maskedKey)}</code><button data-action="reveal-key" type="button">${revealKey ? 'ocultar' : 'mostrar'}</button><button data-action="copy-key" type="button">copiar</button></div>
+            </div>
+
+            <label class="toggle-switch" style="margin-bottom:13px">
+              <input type="checkbox" data-autosync ${credentials.autoSync ? 'checked' : ''}>
+              Sincronizar automaticamente
+            </label>
+
+            <div class="btn-row">
+              <button class="btn btn-ink" data-action="push-backup"${syncing ? ' disabled' : ''}>${syncing ? 'Enviando…' : 'Enviar agora'}</button>
+              <button class="btn btn-line" data-action="pull-backup"${syncing ? ' disabled' : ''}>Baixar do online</button>
+              <button class="btn btn-ghost" data-action="disconnect-backup">Desconectar</button>
+            </div>
+            <p class="sync-msg" id="syncMsg" style="${sync.error ? '' : 'display:none'}">${esc(sync.error)}</p>
+
+            <div class="alert warn" style="margin-top:14px">${icon('info')}<span>Sem o link e a chave, não é possível recuperar o backup. O link é público para quem o tiver.</span></div>
+
+            <details class="howto">
+              <summary>Como restaurar em outro aparelho</summary>
+              <ul>
+                <li>Abra este mesmo arquivo no outro navegador.</li>
+                <li>Em Backup, cole o link e a chave em “Já tem um backup?”.</li>
+                <li>Clique em “Baixar do online” para trazer o progresso.</li>
+                <li>Use um aparelho por vez. Se marcar nos dois sem baixar, a última sincronização prevalece.</li>
+              </ul>
+            </details>
+          `}
+        </section>
+      </div>
+
+      <section class="card wide">
+        <h2>Arquivo local (o backup mais seguro)</h2>
+        <p>Um arquivo JSON com todo o seu progresso. Funciona sem internet e não depende de serviço nenhum. Guarde no OneDrive, no Google Drive ou no e-mail.</p>
+        <div class="btn-row">
+          <button class="btn btn-ink" data-action="export-file">Baixar arquivo de backup</button>
+          <button class="btn btn-line" data-action="import-file">Importar arquivo</button>
+        </div>
+        <details class="howto">
+          <summary>O que entra no arquivo</summary>
+          <ul>
+            <li>Aulas e listas concluídas, acertos, anotações e revisões feitas.</li>
+            <li>Não entram as credenciais do backup online nem dados do navegador.</li>
+            <li>Para restaurar, importe o arquivo e confirme a substituição.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card danger-card">
+        <h2>Zona de risco</h2>
+        <p>Apagar o progresso local não apaga o que já estiver no backup online. A sincronização automática será desligada para você decidir o próximo passo.</p>
+        <button class="btn btn-danger" data-action="reset-progress">Apagar progresso deste navegador</button>
+      </section>`;
+  }
+
+  async function exportFile() {
+    try {
+      const payload = buildPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `zerar-edital-${todayISO()}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('Arquivo de backup baixado.');
+    } catch (err) {
+      toast('Não foi possível gerar o arquivo neste navegador.', 'error');
+    }
+  }
+
+  async function importFile(file) {
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const valid = parsed && (parsed.app === 'zerar-edital' || parsed.state || parsed.done || parsed.notes);
+      if (!valid) throw new Error('formato');
+      const when = parsed.savedAt ? fmtDateTime(parsed.savedAt) : 'data desconhecida';
+      const confirmed = await askConfirm({
+        title: 'Importar este arquivo?',
+        body: `O arquivo guardado em ${when} vai substituir o progresso deste navegador. O backup online não será alterado sem o seu comando.`,
+        ok: 'Importar e substituir',
+        danger: true
+      });
+      if (!confirmed) return;
+      state = sanitizeState(parsed);
+      persist({ silent: true });
+      remoteInfo = null;
+      render();
+      toast('Progresso importado do arquivo.');
+    } catch (err) {
+      toast('Arquivo inválido. Escolha um backup exportado por este plano.', 'error');
+    }
+  }
+
+  async function resetProgress() {
+    const confirmed = await askConfirm({
+      title: 'Apagar o progresso local?',
+      body: 'Aulas, listas, acertos, anotações e revisões deste navegador serão apagados. O backup online continua intacto e pode ser baixado depois.',
+      ok: 'Apagar progresso',
+      danger: true
+    });
+    if (!confirmed) return;
+    state = blankState();
+    persist({ silent: true });
+    if (credentials) {
+      credentials.autoSync = false;
+      saveCredentials();
+    }
+    sync = { status: 'idle', at: null, error: '' };
+    remoteFetchedAt = 0;
+    render();
+    toast('Progresso local apagado. O backup online não foi alterado.');
+  }
+
+  /* ---------- Utilidades de interface ---------- */
+
+  function toast(message, tone) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = message;
+    el.className = 'toast show' + (tone ? ' ' + tone : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = 'toast' + (tone ? ' ' + tone : ''); }, 4200);
+  }
+
+  function askConfirm(options) {
+    return new Promise(resolve => {
+      const dialog = document.getElementById('dialog');
+      const title = document.getElementById('dlgTitle');
+      const body = document.getElementById('dlgBody');
+      const confirm = document.getElementById('dlgConfirm');
+      if (!dialog || !title || !body || !confirm) { resolve(false); return; }
+      title.textContent = options.title || 'Confirmar';
+      body.textContent = options.body || '';
+      confirm.textContent = options.ok || 'Confirmar';
+      confirm.className = 'btn ' + (options.danger ? 'btn-danger' : 'btn-ink');
+      dialog.returnValue = 'cancel';
+      const onClose = () => {
+        dialog.removeEventListener('close', onClose);
+        resolve(dialog.returnValue === 'ok');
+      };
+      dialog.addEventListener('close', onClose);
+      dialog.showModal();
+    });
+  }
+
+  async function copyText(text, message) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(message || 'Copiado.');
+    } catch (err) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      area.remove();
+      toast(ok ? (message || 'Copiado.') : 'Não foi possível copiar. Selecione o texto manualmente.', ok ? '' : 'error');
+    }
+  }
+
+  /* ---------- Cronômetro de foco ---------- */
+
+  function startTimer(label, minutes) {
+    timer.active = true;
+    timer.total = clamp(Number(minutes) || 60, 1, 180) * 60;
+    timer.remaining = timer.total;
+    timer.label = label || 'Foco';
+    timer.running = true;
+    timer.endsAt = Date.now() + timer.remaining * 1000;
+    const dock = document.getElementById('focusDock');
+    const labelEl = document.getElementById('fdLabel');
+    if (labelEl) labelEl.textContent = timer.label;
+    if (dock) dock.hidden = false;
+    document.body.classList.add('has-dock');
+    updateTimerUI();
+    startTimerLoop();
+  }
+
+  function updateTimerUI() {
+    const time = document.getElementById('fdTime');
+    const toggle = document.getElementById('fdToggle');
+    if (time) {
+      const seconds = Math.max(0, Math.ceil(timer.remaining));
+      time.textContent = `${pad2(Math.floor(seconds / 60))}:${pad2(seconds % 60)}`;
+      time.classList.toggle('is-done', seconds === 0);
+    }
+    if (toggle) {
+      toggle.innerHTML = timer.running ? icon('pause') : icon('play');
+      toggle.setAttribute('aria-label', timer.running ? 'Pausar cronômetro' : 'Iniciar cronômetro');
+    }
+  }
+
+  function startTimerLoop() {
+    stopTimerLoop();
+    timerInterval = setInterval(() => {
+      if (!timer.running) return;
+      timer.remaining = Math.max(0, (timer.endsAt - Date.now()) / 1000);
+      updateTimerUI();
+      if (timer.remaining <= 0) {
+        timer.remaining = 0;
+        timer.running = false;
+        stopTimerLoop();
+        updateTimerUI();
+        toast('Tempo encerrado. Registre o que concluiu e marque o bloco.');
+      }
+    }, 500);
+  }
+
+  function stopTimerLoop() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function toggleTimer() {
+    if (!timer.active) return;
+    if (timer.remaining <= 0) timer.remaining = timer.total;
+    timer.running = !timer.running;
+    if (timer.running) {
+      timer.endsAt = Date.now() + timer.remaining * 1000;
+      startTimerLoop();
+    } else {
+      stopTimerLoop();
+    }
+    updateTimerUI();
+  }
+
+  function resetTimer() {
+    if (!timer.active) return;
+    timer.running = false;
+    timer.remaining = timer.total;
+    stopTimerLoop();
+    updateTimerUI();
+  }
+
+  function closeTimer() {
+    timer.running = false;
+    timer.active = false;
+    stopTimerLoop();
+    const dock = document.getElementById('focusDock');
+    if (dock) dock.hidden = true;
+    document.body.classList.remove('has-dock');
+  }
+
+  /* ---------- Eventos ---------- */
+
+  document.addEventListener('click', event => {
+    const target = event.target.closest('[data-action]');
+    if (!target) return;
+    const action = target.dataset.action;
+    const key = target.dataset.key;
+    const id = target.dataset.id;
+
+    switch (action) {
+      case 'nav':
+        if (target.tagName === 'A') event.preventDefault();
+        navigate(target.dataset.view);
+        break;
+      case 'day-prev':
+        shiftDay(-1);
+        break;
+      case 'day-next':
+        shiftDay(1);
+        break;
+      case 'day-today':
+        selectedISO = todayISO();
+        weekCursor = clamp(weekNumberForDate(parseISO(selectedISO)), 1, TOTAL_WEEKS);
+        render();
+        break;
+      case 'open-day':
+        goToDate(parseISO(target.dataset.date));
+        break;
+      case 'toggle':
+        togglePart(key, target.dataset.part);
+        break;
+      case 'quiz-minus':
+        changeQuiz(key, -1, Number(target.dataset.target));
+        break;
+      case 'quiz-plus':
+        changeQuiz(key, 1, Number(target.dataset.target));
+        break;
+      case 'theme-toggle':
+        applyTheme(theme === 'dark' ? 'light' : 'dark', true);
+        break;
+      case 'quote-next':
+        quoteOffset += 1;
+        render();
+        break;
+      case 'week-prev':
+        weekCursor = clamp(weekCursor - 1, 1, TOTAL_WEEKS);
+        render();
+        break;
+      case 'week-next':
+        weekCursor = clamp(weekCursor + 1, 1, TOTAL_WEEKS);
+        render();
+        break;
+      case 'week-today':
+        weekCursor = buildWeekNumber();
+        render();
+        break;
+      case 'trail-filter':
+        trailFilter = target.dataset.filter;
+        render();
+        break;
+      case 'review-done':
+        state.reviews[id] = Date.now();
+        persist();
+        render();
+        toast('Revisão registrada.');
+        break;
+      case 'review-undo':
+        delete state.reviews[id];
+        persist();
+        render();
+        toast('Revisão reaberta.');
+        break;
+      case 'focus-start':
+        startTimer(target.dataset.label, Number(target.dataset.minutes));
+        break;
+      case 'timer-toggle':
+        toggleTimer();
+        break;
+      case 'timer-reset':
+        resetTimer();
+        break;
+      case 'timer-close':
+        closeTimer();
+        break;
+      case 'create-backup':
+        createBackup();
+        break;
+      case 'push-backup':
+        pushBackup({ silent: false });
+        break;
+      case 'pull-backup':
+        pullBackup();
+        break;
+      case 'disconnect-backup':
+        disconnectBackup();
+        break;
+      case 'reveal-key':
+        revealKey = !revealKey;
+        render();
+        break;
+      case 'copy-url':
+        if (credentials) copyText(credentials.url, 'Link copiado.');
+        break;
+      case 'copy-key':
+        if (credentials) copyText(credentials.key, 'Chave copiada. Guarde em local seguro.');
+        break;
+      case 'export-file':
+        exportFile();
+        break;
+      case 'import-file':
+        document.getElementById('importFile').click();
+        break;
+      case 'reset-progress':
+        resetProgress();
+        break;
+      default:
+        break;
+    }
+  });
+
+  document.addEventListener('input', event => {
+    const area = event.target.closest('[data-note]');
+    if (!area) return;
+    state.notes[area.dataset.note] = area.value;
+    const hint = document.querySelector('[data-save-hint]');
+    if (hint) hint.textContent = 'Salvando…';
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => {
+      persist();
+      if (hint && document.body.contains(hint)) {
+        hint.textContent = 'Salvo agora';
+        clearTimeout(saveHintTimer);
+        saveHintTimer = setTimeout(() => {
+          if (hint && document.body.contains(hint)) hint.textContent = 'Salvo automaticamente';
+        }, 2600);
+      }
+    }, 500);
+  });
+
+  document.addEventListener('change', event => {
+    if (event.target.matches('[data-autosync]') && credentials) {
+      credentials.autoSync = event.target.checked;
+      saveCredentials();
+      sync.error = '';
+      if (credentials.autoSync) {
+        scheduleSync(400);
+      } else {
+        clearTimeout(syncTimer);
+        if (sync.status === 'pending') sync.status = 'idle';
+      }
+      refreshSyncMessage();
+      toast(credentials.autoSync ? 'Sincronização automática ligada.' : 'Sincronização automática desligada.');
+    }
+  });
+
+  document.addEventListener('submit', event => {
+    if (event.target.id !== 'connectForm') return;
+    event.preventDefault();
+    const form = event.target;
+    connectBackup(form.elements.binId.value, form.elements.binKey.value);
+  });
+
+  document.getElementById('importFile').addEventListener('change', event => {
+    const file = event.target.files && event.target.files[0];
+    importFile(file);
+    event.target.value = '';
+  });
+
+  window.addEventListener('hashchange', () => {
+    view = readHash();
+    if (view === 'hoje') selectedISO = clampISO(selectedISO);
+    if (view === 'semana') weekCursor = buildWeekNumber();
+    render();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+
+  function readHash() {
+    const hash = location.hash.replace('#', '');
+    return NAV_ITEMS.some(item => item.view === hash) ? hash : 'hoje';
+  }
+
+  /* ---------- Início ---------- */
+
+  applyTheme(storedTheme() || systemTheme(), false);
+  if (window.matchMedia) {
+    const schemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSchemeChange = event => { if (!storedTheme()) applyTheme(event.matches ? 'dark' : 'light', false); };
+    if (schemeQuery.addEventListener) schemeQuery.addEventListener('change', onSchemeChange);
+    else if (schemeQuery.addListener) schemeQuery.addListener(onSchemeChange);
+  }
+
+  view = readHash();
+  if (view === 'hoje') selectedISO = clampISO(selectedISO);
+  weekCursor = clamp(weekNumberForDate(parseISO(selectedISO)), 1, TOTAL_WEEKS);
+  const toggleButton = document.getElementById('fdToggle');
+  if (toggleButton) toggleButton.innerHTML = icon('play');
+  render();
+  if (credentials && credentials.autoSync && state.updatedAt > (credentials.lastSync || 0)) {
+    setTimeout(() => pushBackup({ silent: true }), 1500);
+  }
+
+
+
+
+})();
+
+</script>
+</body>
+</html>
