@@ -203,15 +203,15 @@
   /* ---------- Estado ---------- */
 
   function blankState() {
-    return { version: 1, done: {}, reviews: {}, quiz: {}, notes: {}, createdAt: Date.now(), updatedAt: Date.now() };
+    return { version: 2, done: {}, reviews: {}, quiz: {}, notes: {}, createdAt: Date.now(), updatedAt: Date.now() };
   }
 
   function seedState() {
     const s = blankState();
-    s.done['1-seg'] = {
+    s.done['1-sex'] = {
       aula: true,
       q: false,
-      aulaAt: parseISO('2026-11-23').getTime() + 20 * 3600000,
+      aulaAt: parseISO('2026-11-27').getTime() + 20 * 3600000,
       doneAt: null
     };
     return s;
@@ -221,6 +221,7 @@
     if (raw && typeof raw === 'object' && raw.app === 'zerar-edital' && raw.state) raw = raw.state;
     const base = blankState();
     if (!raw || typeof raw !== 'object') return base;
+    base.version = typeof raw.version === 'number' ? raw.version : 1;
     ['done', 'reviews', 'quiz', 'notes'].forEach(group => {
       if (raw[group] && typeof raw[group] === 'object' && !Array.isArray(raw[group])) {
         base[group] = raw[group];
@@ -255,7 +256,30 @@
     Object.keys(base.notes).forEach(key => {
       if (typeof base.notes[key] !== 'string') delete base.notes[key];
     });
+    if (base.version < 2) {
+      migrateDaySwap(base);
+      base.version = 2;
+    }
     return base;
+  }
+
+  /* Migracao v1->v2: a Matematica foi para a sexta e o DETRAN para a
+     segunda. As chaves de sessao sao por dia (N-seg/N-sex); troca-se o
+     dia das chaves para o progresso continuar grudado no mesmo conteudo. */
+  function migrateDaySwap(state) {
+    const mapKey = key => {
+      const m = /^(\d+)-(seg|sex)(-r[12])?$/.exec(key);
+      return m ? m[1] + '-' + (m[2] === 'seg' ? 'sex' : 'seg') + (m[3] || '') : key;
+    };
+    const swap = obj => {
+      const out = {};
+      Object.keys(obj).forEach(key => { out[mapKey(key)] = obj[key]; });
+      return out;
+    };
+    state.done = swap(state.done);
+    state.reviews = swap(state.reviews);
+    state.quiz = swap(state.quiz);
+    state.notes = swap(state.notes);
   }
 
   function loadState() {
