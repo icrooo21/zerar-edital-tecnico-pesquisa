@@ -460,7 +460,7 @@
     return {
       app: 'zerar-edital',
       version: 1,
-      cargo: 'Técnico em Pesquisa — IMESC (34)',
+      cargo: 'Assistente de Trânsito — DETRAN (37)',
       savedAt: new Date().toISOString(),
       state: {
         version: state.version,
@@ -1213,7 +1213,7 @@
     return `
       <header class="view-head">
         <div>
-          <p class="eyebrow">Cobertura do edital · Anexo V</p>
+          <p class="eyebrow">Cobertura do edital · DETRAN/MA</p>
           <h1>A trilha completa</h1>
           <p class="head-sub">${TOTAL_SESSIONS} sessões · ${TOTAL_WEEKS} semanas · 5 frentes de estudo.</p>
         </div>
@@ -1250,7 +1250,14 @@
           </section>`;
       }).join('')}
 
-      <p class="trail-count-note">As semanas 17 a 19 são de revisão, reta final e simulados. Elas consolidam o conteúdo e também contam como sessões do plano.</p>`;
+      ${PLAN.referenciaCNU ? `<details class="ref-cnu">
+        <summary>Conteúdo específico do CNU · 04/04/2027 (consulta)</summary>
+        <ol class="ref-cnu-list">
+          ${PLAN.referenciaCNU.map(item => `<li>${esc(item)}</li>`).join('')}
+        </ol>
+        <p class="trail-count-note">Os Conhecimentos Gerais deste plano valem para as duas provas. As Específicas do CNU ficam aqui como consulta.</p>
+      </details>` : ''}
+      <p class="trail-count-note">As semanas 17 a 20 fecham o plano com revisão, reta final e simulados até a véspera da prova do DETRAN (11/04/2027).</p>`;
   }
 
   function trailRow(item) {

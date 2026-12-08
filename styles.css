@@ -1845,3 +1845,8 @@ body.has-dock .toast { bottom: 104px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Consulta do CNU na trilha */
+.ref-cnu { border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 16px; }
+.ref-cnu summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.ref-cnu-list { margin: 10px 0 4px; padding-left: 20px; line-height: 1.8; color: var(--ink-2); }

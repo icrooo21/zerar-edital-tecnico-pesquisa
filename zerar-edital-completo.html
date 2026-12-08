@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zerar o Edital · Técnico em Pesquisa</title>
-<meta name="description" content="Plano de estudos de 19 semanas para o cargo de Técnico em Pesquisa do IMESC — Concurso Unificado MA 2026.">
+<title>Zerar o Edital · Assistente de Trânsito — DETRAN</title>
+<meta name="description" content="Plano de estudos de 20 semanas para o cargo de Assistente de Trânsito do DETRAN/MA — com Conhecimentos Gerais que também valem para o CNU (04/04/2027).">
 <meta name="theme-color" content="#f5f1e8">
 <script>
 /* Aplica o tema antes do primeiro desenho para evitar o "flash" branco. */
@@ -1872,6 +1872,11 @@ body.has-dock .toast { bottom: 104px; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
+/* Consulta do CNU na trilha */
+.ref-cnu { border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 16px; }
+.ref-cnu summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.ref-cnu-list { margin: 10px 0 4px; padding-left: 20px; line-height: 1.8; color: var(--ink-2); }
+
 </style>
 </head>
 <body>
@@ -1883,7 +1888,7 @@ body.has-dock .toast { bottom: 104px; }
       <span class="brand-mark">Z</span>
       <span class="brand-text">
         <strong>Zerar o Edital</strong>
-        <small>Técnico em Pesquisa · IMESC</small>
+        <small>Assistente de Trânsito · DETRAN/MA</small>
       </span>
     </a>
 
@@ -1902,7 +1907,7 @@ body.has-dock .toast { bottom: 104px; }
       </div>
       <p class="rail-hours"><strong id="railHours">0 h</strong> registradas</p>
       <div class="rail-exam">
-        <span class="eyebrow">Prova · 04 abr 2027</span>
+        <span class="eyebrow">Prova · 11 abr 2027</span>
         <strong data-countdown>—</strong>
         <small>para a prova</small>
       </div>
@@ -1924,7 +1929,7 @@ body.has-dock .toast { bottom: 104px; }
     <main id="app" class="main" tabindex="-1"></main>
 
     <footer class="page-foot">
-      <span>Plano baseado no Anexo V do Edital nº 01/2026 — FCC/SEAD-MA.</span>
+      <span>Plano baseado no edital do Assistente de Trânsito — DETRAN/MA (2026).</span>
       <span>Uma coisa por vez.</span>
     </footer>
   </div>
@@ -1960,26 +1965,28 @@ body.has-dock .toast { bottom: 104px; }
 
 <script>
 /* ============================================================
-   ZERAR O EDITAL — Técnico em Pesquisa (IMESC/SEAD-MA)
-   Base: Edital nº 01/2026, Anexo V, cargo 34.
-   Um conteúdo por matéria por semana · 19 semanas.
+   ZERAR O EDITAL — Assistente de Trânsito (DETRAN/MA)
+   Base: Edital 02/2026 · cargo 37 · prova 11/04/2027.
+   Os Conhecimentos Gerais valem também para o CNU (04/04/2027).
+   Um conteúdo por matéria por semana · 20 semanas.
    ============================================================ */
 
 window.PLAN_DATA = {
   meta: {
     app: "zerar-edital",
     version: 1,
-    concurso: "Concurso Unificado MA 2026",
-    cargo: "Técnico em Pesquisa — IMESC",
-    codigo: "34",
-    banca: "Fundação Carlos Chagas (FCC)",
-    prova: "2027-04-04",
+    concurso: "Concurso Público — DETRAN/MA e órgãos parceiros",
+    cargo: "Assistente de Trânsito — DETRAN/MA",
+    codigo: "37",
+    banca: "A confirmar no edital",
+    prova: "2027-04-11",
+    provaCNU: "2027-04-04",
     inicio: "2026-11-23",
-    fim: "2027-04-02",
-    totalSemanas: 19,
-    notaMinima: "6,00",
-    estrutura: "20 questões de Conhecimentos Gerais (peso 1) + 30 questões de Conhecimentos Específicos (peso 2)",
-    editalUrl: "https://www.concursosfcc.com.br/concursos/seadm226/index.html"
+    fim: "2027-04-09",
+    totalSemanas: 20,
+    notaMinima: "A confirmar",
+    estrutura: "Conhecimentos Gerais + Específicos em 4 blocos: Direito, Legislação de Trânsito, Atendimento e Administração Pública",
+    editalUrl: ""
   },
 
   subjects: [
@@ -2025,13 +2032,13 @@ window.PLAN_DATA = {
     },
     {
       id: "esp",
-      nome: "Conhecimentos Específicos",
-      curto: "Específicas",
+      nome: "Conhecimentos Específicos · Trânsito",
+      curto: "Trânsito",
       dia: "sex",
       diaNome: "Sexta",
-      area: "Conhecimentos Específicos · peso 2",
+      area: "Conhecimentos Específicos · DETRAN",
       cor: "#2f6b52",
-      descricao: "Pesquisa, coleta de dados, estatística, indicadores e realidade do Maranhão."
+      descricao: "Direito, legislação de trânsito, atendimento ao público e administração pública."
     }
   ],
 
@@ -2094,13 +2101,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Pesquisa científica e pesquisa social",
-          objective: "Diferenciar pesquisa científica e pesquisa social, seus tipos e suas fontes de informação.",
-          edital: ["Conceitos básicos de pesquisa científica e pesquisa social", "Tipos de pesquisa e fontes de informação"],
+          title: "Direito Constitucional: princípios e direitos",
+          objective: "Dominar os princípios fundamentais da CF/88 e os direitos e garantias mais cobrados.",
+          edital: ["Noções de Direito Constitucional e Administrativo"],
           focus: [
-            "Pesquisa quantitativa, qualitativa e mista",
-            "Pesquisa exploratória, descritiva e explicativa",
-            "Fontes primárias e secundárias"
+            "Princípios fundamentais da República (art. 1º)",
+            "Direitos e garantias individuais (art. 5º)",
+            "Direitos sociais, nacionais e deveres (arts. 6º a 12)"
           ],
           questions: 20
         }
@@ -2164,13 +2171,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Etapas da pesquisa",
-          objective: "Descrever o fluxo de uma pesquisa, do problema à apresentação dos resultados.",
-          edital: ["Etapas de uma pesquisa: planejamento, coleta, organização e apresentação de dados"],
+          title: "Direito Constitucional: Estado e Administração",
+          objective: "Relacionar a organização do Estado aos princípios da Administração Pública (art. 37).",
+          edital: ["Noções de Direito Constitucional e Administrativo"],
           focus: [
-            "Problema, hipótese e objetivos",
-            "Planejamento e escolha dos instrumentos",
-            "Coleta, organização, análise e relatório"
+            "Separação de poderes e competências da União, Estados e Municípios",
+            "Art. 37: legalidade, impessoalidade, moralidade, publicidade e eficiência",
+            "Controle do Executivo pelo Legislativo e pelo Judiciário"
           ],
           questions: 20
         }
@@ -2234,13 +2241,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Ética na pesquisa e trabalho de campo",
-          objective: "Aplicar princípios éticos na coleta e organizar o trabalho de campo.",
-          edital: ["Noções de ética na coleta e utilização de dados", "Trabalho de campo e levantamento de informações"],
+          title: "Direito Administrativo: atos e procedimentos",
+          objective: "Reconhecer os atos administrativos, seus elementos e os poderes da Administração.",
+          edital: ["Noções de Direito Constitucional e Administrativo"],
           focus: [
-            "Consentimento, sigilo e integridade dos dados",
-            "Roteiro de campo e registro de informações",
-            "Postura do pesquisador e imprevistos"
+            "Atos administrativos: elementos e presunção de legitimidade",
+            "Poderes administrativos: polícia, autoridade e delegação",
+            "Processo administrativo: fases, recursos e prazos"
           ],
           questions: 20
         }
@@ -2304,13 +2311,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Questionários e formulários",
-          objective: "Elaborar e aplicar questionários e formulários adequados ao objetivo da pesquisa.",
-          edital: ["Aplicação de questionários e formulários"],
+          title: "Responsabilidade do servidor e improbidade",
+          objective: "Entender deveres, proibições e a responsabilização do agente público.",
+          edital: ["Noções de Direito Constitucional e Administrativo"],
           focus: [
-            "Perguntas abertas, fechadas e escalas",
-            "Pré-teste e ajuste do instrumento",
-            "Aplicação presencial e remota"
+            "Deveres e proibições do servidor (art. 37, §§)",
+            "Improbidade administrativa e sanções",
+            "Ações de improbidade e responsabilização civil"
           ],
           questions: 20
         }
@@ -2374,13 +2381,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Entrevistas e técnicas de coleta",
-          objective: "Conduzir entrevistas e escolher a técnica de coleta adequada ao problema de pesquisa.",
-          edital: ["Entrevistas e técnicas básicas de coleta de informações"],
+          title: "LGPD e proteção de dados",
+          objective: "Aplicar a LGPD no atendimento e na rotina do órgão público.",
+          edital: ["Noções de Direito Constitucional e Administrativo"],
           focus: [
-            "Entrevista estruturada, semiestruturada e aberta",
-            "Roteiro, escuta ativa e registro",
-            "Vantagens e limites de cada técnica"
+            "Bases legais e princípios da LGPD",
+            "Direitos do titular e dados sensíveis",
+            "Segurança da informação e vazamento de dados"
           ],
           questions: 20
         }
@@ -2444,13 +2451,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Conferência e consistência de dados",
-          objective: "Organizar, classificar e corrigir dados coletados com padronização e integridade.",
-          edital: ["Conferência, organização, classificação e registro de dados", "Identificação e correção de inconsistências"],
+          title: "CTB: sistema e agentes de trânsito",
+          objective: "Mapear o Sistema Nacional de Trânsito e os órgãos responsáveis.",
+          edital: ["Legislação e Educação para o Trânsito"],
           focus: [
-            "Padronização e codificação",
-            "Duplicidade, valores ausentes e outliers",
-            "Registro e rastreabilidade da correção"
+            "Sistema Nacional de Trânsito e competências",
+            "CONTRAN, SENATRAN e CETRAN: atribuições",
+            "Papéis do agente, do condutor e do proprietário"
           ],
           questions: 20
         }
@@ -2514,13 +2521,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "População, amostra, variável e dados",
-          objective: "Distinguir população, amostra, tipos de variáveis e tipos de dados.",
-          edital: ["Conceitos básicos de população, amostra, variável e dados"],
+          title: "Infrações: gravidade e pontuação",
+          objective: "Classificar infrações por gravidade e calcular pontos e multas conforme o CTB.",
+          edital: ["Legislação e Educação para o Trânsito"],
           focus: [
-            "População e amostra",
-            "Variáveis qualitativas e quantitativas",
-            "Dados nominais, ordinais, discretos e contínuos"
+            "Leves, médias, graves e gravíssimas",
+            "Pontuação da CNH e acúmulo de pontos",
+            "Valores de multa e agravantes"
           ],
           questions: 20
         }
@@ -2584,13 +2591,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Frequência, porcentagem e medidas centrais",
-          objective: "Calcular e interpretar frequências, porcentagens, média, mediana e moda.",
-          edital: ["Frequência, porcentagem, média, mediana e moda"],
+          title: "Penalidades e medidas administrativas",
+          objective: "Distinguir multa, suspensão, cassação e recolhimento da CNH.",
+          edital: ["Legislação e Educação para o Trânsito"],
           focus: [
-            "Frequência absoluta e relativa",
-            "Média simples e ponderada",
-            "Mediana e moda em listas e tabelas"
+            "Suspensão do direito de dirigir e prazos",
+            "Cassação da CNH e recolhimento do documento",
+            "Medidas administrativas: remoção e recolhimento de veículos"
           ],
           questions: 20
         }
@@ -2654,13 +2661,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Taxas, proporções e índices",
-          objective: "Calcular e interpretar taxas, proporções e números-índice.",
-          edital: ["Taxas, proporções e índices"],
+          title: "Veículos, licenciamento e documentação",
+          objective: "Cobrir licenciamento, transferência e obrigações do proprietário.",
+          edital: ["Legislação e Educação para o Trânsito"],
           focus: [
-            "Taxa, razão e proporção",
-            "Números-índice e base",
-            "Variação e interpretação"
+            "Licenciamento anual e CRLV",
+            "Transferência, compra e venda de veículos",
+            "Documentos e equipamentos obrigatórios"
           ],
           questions: 20
         }
@@ -2724,13 +2731,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Tabelas, gráficos e apresentação",
-          objective: "Escolher e interpretar a apresentação adequada dos dados de uma pesquisa.",
-          edital: ["Leitura e interpretação de tabelas e gráficos", "Organização e apresentação de resultados"],
+          title: "Direção segura: álcool, drogas e fadiga",
+          objective: "Relacionar fatores de risco às regras de tolerância zero e à direção defensiva.",
+          edital: ["Legislação e Educação para o Trânsito"],
           focus: [
-            "Tabelas: título, fonte e unidades",
-            "Gráficos de barras, linhas e setores",
-            "Conclusão apoiada nos dados"
+            "Tolerância zero para álcool e drogas",
+            "Fadiga, uso do celular e velocidade",
+            "Direção defensiva: distância e antecipação"
           ],
           questions: 20
         }
@@ -2794,15 +2801,15 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Informática aplicada: texto e planilha",
-          objective: "Usar editor de texto e planilha para organizar dados de pesquisa.",
-          edital: ["Uso de editores de texto e planilhas eletrônicas", "Digitação, organização e formatação de dados"],
+          title: "Sinalização e projeto viário",
+          objective: "Interpretar sinalização vertical, horizontal e dispositivos de segurança.",
+          edital: ["Legislação e Educação para o Trânsito"],
           focus: [
-            "Formatação e organização de texto",
-            "Tabelas e digitação de dados",
-            "Planilhas para registro e conferência"
+            "Placas de advertência, regulamentação e indicação",
+            "Sinalização horizontal e semáforos",
+            "Faixas de pedestres, cruzamentos e obras"
           ],
-          questions: 15
+          questions: 20
         }
       }
     },
@@ -2864,13 +2871,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Planilhas, gráficos e segurança",
-          objective: "Produzir tabelas e gráficos em planilha e proteger os dados da pesquisa.",
-          edital: ["Operações básicas em planilhas eletrônicas", "Elaboração de tabelas e gráficos", "Organização, armazenamento e segurança de dados"],
+          title: "Educação para o trânsito e segurança viária",
+          objective: "Entender campanhas, projetos educativos e a cultura de segurança no trânsito.",
+          edital: ["Legislação e Educação para o Trânsito"],
           focus: [
-            "Fórmulas e funções básicas",
-            "Gráficos a partir de tabelas",
-            "Backup, senhas e compartilhamento seguro"
+            "Educação para o trânsito: objetivos e públicos",
+            "Campanhas e projetos do CTB e da CONTRAN",
+            "Comportamento de pedestres, ciclistas e motociclistas"
           ],
           questions: 20
         }
@@ -2934,13 +2941,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Indicadores: conceito e tipos",
-          objective: "Entender o que é um indicador, para que serve e como é construído.",
-          edital: ["Conceito e finalidade dos indicadores", "Indicadores demográficos, sociais e econômicos"],
+          title: "Atendimento ao público: princípios e técnicas",
+          objective: "Aplicar acolhimento, escuta ativa e resolução de solicitações.",
+          edital: ["Atendimento ao Público e Comunicação Institucional"],
           focus: [
-            "Indicador × dado × estatística",
-            "Finalidade e construção",
-            "Tipos e limites de uso"
+            "Acolhimento, empatia e clareza na informação",
+            "Escuta ativa e lidando com o usuário irritado",
+            "Registro e encaminhamento de demandas"
           ],
           questions: 20
         }
@@ -3004,13 +3011,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Indicadores de população, trabalho, renda e saúde",
-          objective: "Ler indicadores sociais e socioeconômicos e tirar conclusões.",
-          edital: ["Indicadores de população, trabalho, renda, educação, saúde e desenvolvimento", "Leitura e interpretação de indicadores e dados estatísticos"],
+          title: "Comunicação institucional e canais oficiais",
+          objective: "Escrever respostas oficiais e usar canais institucionais com correção.",
+          edital: ["Atendimento ao Público e Comunicação Institucional"],
           focus: [
-            "Taxa de desemprego, renda e pobreza",
-            "Educação, saúde e IDH",
-            "Leitura crítica de indicadores"
+            "Redação oficial aplicada a respostas e ofícios",
+            "Redes sociais e canais digitais do órgão",
+            "Comunicação de crises e imparcialidade"
           ],
           questions: 20
         }
@@ -3074,13 +3081,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Realidade socioeconômica do MA I",
-          objective: "Caracterizar a população e o mercado de trabalho maranhense.",
-          edital: ["Aspectos demográficos, sociais e econômicos do Maranhão", "População e distribuição territorial", "Trabalho, emprego, renda e pobreza"],
+          title: "Conflitos, reclamações e ouvidoria",
+          objective: "Conduzir reclamações e recursos com ética e registro adequado.",
+          edital: ["Atendimento ao Público e Comunicação Institucional"],
           focus: [
-            "Demografia e distribuição territorial",
-            "Emprego, renda e informalidade",
-            "Pobreza e desigualdades"
+            "Classificação de reclamações e elogios",
+            "Ouvidoria, SAC e encaminhamentos",
+            "Ética do atendente e confidencialidade"
           ],
           questions: 20
         }
@@ -3144,13 +3151,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Realidade socioeconômica do MA II",
-          objective: "Interpretar educação, saúde, urbanização e indicadores do Maranhão.",
-          edital: ["Educação, saúde e condições de vida", "Urbanização, ruralidade e desigualdades regionais", "Principais indicadores socioeconômicos do Maranhão"],
+          title: "Administração Pública: organização e transparência",
+          objective: "Reconhecer a estrutura da administração e os instrumentos de transparência.",
+          edital: ["Noções de Administração Pública e Gestão de Documentos"],
           focus: [
-            "Educação, saúde e saneamento",
-            "Urbanização, ruralidade e desigualdades",
-            "Principais indicadores maranhenses"
+            "Administração direta e indireta",
+            "LAI: acesso à informação e prazos",
+            "Planejamento, orçamento e avaliação de serviços"
           ],
           questions: 20
         }
@@ -3214,13 +3221,13 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Revisão de fundamentos e coleta",
-          objective: "Refazer questões de pesquisa, ética e coleta de dados.",
-          edital: ["Revisão de Fundamentos de Pesquisa e Coleta de Dados"],
+          title: "Gestão de documentos, arquivo e protocolo",
+          objective: "Classificar, protocolar e arquivar documentos conforme as normas.",
+          edital: ["Noções de Administração Pública e Gestão de Documentos"],
           focus: [
-            "Pesquisa e etapas",
-            "Ética e instrumentos",
-            "20 questões e correção"
+            "Protocolo: recebimento, distribuição e tramitação",
+            "Classificação e prazos de guarda",
+            "Prontuários, registros e digitalização"
           ],
           questions: 20
         }
@@ -3284,15 +3291,15 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Revisão de estatística e indicadores",
-          objective: "Fixar estatística, indicadores e leitura de dados.",
-          edital: ["Revisão de Noções de Estatística e Indicadores"],
+          title: "Revisão: Direito e Legislação de Trânsito",
+          objective: "Refazer questões erradas dos blocos de Direito e de Trânsito.",
+          edital: ["Revisão de Direito e Legislação de Trânsito"],
           focus: [
-            "Fórmulas e interpretação",
-            "Indicadores do Maranhão",
-            "20 questões e correção"
+            "Refazer as questões erradas dos temas de Direito",
+            "Infrações, penalidades e sinalização",
+            "15 questões mistas com correção"
           ],
-          questions: 20
+          questions: 15
         }
       }
     },
@@ -3354,13 +3361,83 @@ window.PLAN_DATA = {
         },
         sex: {
           subject: "esp",
-          title: "Reta final: específicas",
-          objective: "Revisar os temas de maior peso e as pegadinhas das específicas.",
+          title: "Simulado completo: Específicos do DETRAN",
+          objective: "Simular a prova de Específicos com 30 questões e cronômetro.",
+          edital: ["Simulado de Conhecimentos Específicos"],
+          focus: [
+            "30 questões em 60 minutos",
+            "Correção comentada por bloco",
+            "Mapear os 3 temas mais fracos"
+          ],
+          questions: 30
+        }
+      }
+    },
+
+    /* ---------------------------------------------------------
+       SEMANA 20 — semana da prova do DETRAN (05/04 a 09/04)
+       --------------------------------------------------------- */
+    {
+      n: 20,
+      start: "2027-04-05",
+      sessions: {
+        seg: {
+          subject: "mat",
+          title: "Semana da prova: Matemática",
+          objective: "Passada final nos erros recorrentes de Matemática e RL.",
+          edital: ["Revisão final de Matemática e Raciocínio Lógico"],
+          focus: [
+            "Fórmulas e pegadinhas de bolso",
+            "10 questões mistas",
+            "Revisar o caderno de erros"
+          ],
+          questions: 10
+        },
+        ter: {
+          subject: "ghm",
+          title: "Semana da prova: Maranhão",
+          objective: "Passada final em mapas, história e indicadores do Maranhão.",
+          edital: ["Revisão final de Geografia e História do Maranhão"],
+          focus: [
+            "Mapa mental do estado",
+            "Datas e personagens-chave",
+            "10 questões mistas"
+          ],
+          questions: 10
+        },
+        qua: {
+          subject: "por",
+          title: "Semana da prova: Português",
+          objective: "Passada final em interpretação, gramática e redação oficial.",
+          edital: ["Revisão final de Língua Portuguesa"],
+          focus: [
+            "Interpretação e reescrita",
+            "Crase, pontuação e concordância",
+            "10 questões mistas"
+          ],
+          questions: 10
+        },
+        qui: {
+          subject: "inf",
+          title: "Semana da prova: Informática",
+          objective: "Passada final em atalhos, segurança, LGPD e governo digital.",
+          edital: ["Revisão final de Noções de Informática"],
+          focus: [
+            "Windows, Office e atalhos",
+            "Segurança, LGPD e nuvem",
+            "10 questões mistas"
+          ],
+          questions: 10
+        },
+        sex: {
+          subject: "esp",
+          title: "Véspera: estratégia e logística da prova",
+          objective: "Fechar o plano com revisão leve, estratégia de prova e logística.",
           edital: ["Revisão final de Conhecimentos Específicos"],
           focus: [
-            "Pesquisa, coleta e estatística",
-            "Indicadores e realidade do Maranhão",
-            "10 questões mistas"
+            "Só erros e notas de bolso",
+            "Estratégia: ordem, tempo e marcador",
+            "Documentos, local e horário da prova"
           ],
           questions: 10
         }
@@ -3368,12 +3445,37 @@ window.PLAN_DATA = {
     }
   ],
 
+  /* Conteúdo das Específicas do CNU (04/04/2027) — só consulta */
+  referenciaCNU: [
+    "Pesquisa científica e pesquisa social",
+    "Etapas da pesquisa",
+    "Ética na pesquisa e trabalho de campo",
+    "Questionários e formulários",
+    "Entrevistas e técnicas de coleta",
+    "Conferência e consistência de dados",
+    "População, amostra, variável e dados",
+    "Frequência, porcentagem e medidas centrais",
+    "Taxas, proporções e índices",
+    "Tabelas, gráficos e apresentação",
+    "Informática aplicada: texto e planilha",
+    "Planilhas, gráficos e segurança",
+    "Indicadores: conceito e tipos",
+    "Indicadores de população, trabalho, renda e saúde",
+    "Realidade socioeconômica do Maranhão I",
+    "Realidade socioeconômica do Maranhão II",
+    "Revisão de fundamentos e coleta",
+    "Revisão de estatística e indicadores",
+    "Reta final de Conhecimentos Específicos"
+  ],
+
   /* Feriados e datas especiais que podem afetar a semana */
   holidays: {
     "2026-12-25": { nome: "Natal", nota: "Feriado. Se não estudar, faça a sessão de sexta no sábado ou na segunda seguinte, sem dobrar o dia." },
     "2027-01-01": { nome: "Ano Novo", nota: "Feriado. Retome na segunda com a sessão da semana 07." },
     "2027-03-02": { nome: "Carnaval", nota: "Ponto facultativo. Se houver folga, adiante a sessão de terça para quarta ou quinta." },
-    "2027-03-26": { nome: "Sexta-feira Santa", nota: "Feriado. Faça a sessão de sexta no sábado ou na segunda seguinte." }
+    "2027-03-26": { nome: "Sexta-feira Santa", nota: "Feriado. Faça a sessão de sexta no sábado ou na segunda seguinte." },
+    "2027-04-04": { nome: "Prova do CNU — Técnico em Pesquisa", nota: "Domingo. O plano fecha a reta final na sexta 02/04." },
+    "2027-04-11": { nome: "Prova do DETRAN — Assistente de Trânsito", nota: "Domingo. O plano termina na sexta 09/04, na véspera." }
   },
 
   /* Frases reais, com fonte. A frase do dia muda a cada dia. */
@@ -3877,7 +3979,7 @@ window.PLAN_DATA = {
     return {
       app: 'zerar-edital',
       version: 1,
-      cargo: 'Técnico em Pesquisa — IMESC (34)',
+      cargo: 'Assistente de Trânsito — DETRAN (37)',
       savedAt: new Date().toISOString(),
       state: {
         version: state.version,
@@ -4630,7 +4732,7 @@ window.PLAN_DATA = {
     return `
       <header class="view-head">
         <div>
-          <p class="eyebrow">Cobertura do edital · Anexo V</p>
+          <p class="eyebrow">Cobertura do edital · DETRAN/MA</p>
           <h1>A trilha completa</h1>
           <p class="head-sub">${TOTAL_SESSIONS} sessões · ${TOTAL_WEEKS} semanas · 5 frentes de estudo.</p>
         </div>
@@ -4667,7 +4769,14 @@ window.PLAN_DATA = {
           </section>`;
       }).join('')}
 
-      <p class="trail-count-note">As semanas 17 a 19 são de revisão, reta final e simulados. Elas consolidam o conteúdo e também contam como sessões do plano.</p>`;
+      ${PLAN.referenciaCNU ? `<details class="ref-cnu">
+        <summary>Conteúdo específico do CNU · 04/04/2027 (consulta)</summary>
+        <ol class="ref-cnu-list">
+          ${PLAN.referenciaCNU.map(item => `<li>${esc(item)}</li>`).join('')}
+        </ol>
+        <p class="trail-count-note">Os Conhecimentos Gerais deste plano valem para as duas provas. As Específicas do CNU ficam aqui como consulta.</p>
+      </details>` : ''}
+      <p class="trail-count-note">As semanas 17 a 20 fecham o plano com revisão, reta final e simulados até a véspera da prova do DETRAN (11/04/2027).</p>`;
   }
 
   function trailRow(item) {
