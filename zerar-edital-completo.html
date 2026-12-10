@@ -3589,6 +3589,9 @@ window.PLAN_DATA = {
   const RING_C = 163.36;
 
   const STORE_KEY = 'zerar-edital-v1';
+  /* Limite do contador livre: a meta do dia é só referência, dá para
+     registrar mais questões do que a meta (o campo não trava mais). */
+  const MAX_COUNT = 999;
   const CRED_KEY = 'zerar-edital-cred-v1';
   const API_ROOT = 'https://jsonstorage.com';
 
@@ -4443,7 +4446,7 @@ window.PLAN_DATA = {
     const questions = session.questions;
     const quiz = typeof state.quiz[key] === 'number' ? state.quiz[key] : null;
     const feitas = typeof state.feitas[key] === 'number' ? state.feitas[key] : null;
-    const maxAcertos = feitas != null ? feitas : questions;
+    const maxAcertos = feitas != null ? feitas : MAX_COUNT;
     const pctBase = feitas != null && feitas > 0 ? feitas : questions;
     const pct = quiz == null ? null : Math.min(100, Math.round((quiz / pctBase) * 100));
     const accClass = pct == null ? '' : pct >= 70 ? '' : pct >= 50 ? 'mid' : 'low';
@@ -4494,12 +4497,12 @@ window.PLAN_DATA = {
               <div class="quiz">
                 <span class="quiz-label">Feitas</span>
                 <div class="stepper">
-                  <button data-action="feitas-minus" data-key="${key}" data-target="${questions}" aria-label="Diminuir questões feitas">−</button>
+                  <button data-action="feitas-minus" data-key="${key}" data-target="${MAX_COUNT}" aria-label="Diminuir questões feitas">−</button>
                   <span class="quiz-num">
-                    <input class="quiz-input" type="number" inputmode="numeric" min="0" max="${questions}" value="${feitas == null ? '' : feitas}" placeholder="—" data-count-input data-group="feitas" data-key="${key}" data-target="${questions}" aria-label="Questões feitas neste dia">
+                    <input class="quiz-input" type="number" inputmode="numeric" min="0" max="${MAX_COUNT}" value="${feitas == null ? '' : feitas}" placeholder="—" data-count-input data-group="feitas" data-key="${key}" data-target="${MAX_COUNT}" aria-label="Questões feitas neste dia">
                     <small>/ ${questions}</small>
                   </span>
-                  <button data-action="feitas-plus" data-key="${key}" data-target="${questions}" aria-label="Aumentar questões feitas">+</button>
+                  <button data-action="feitas-plus" data-key="${key}" data-target="${MAX_COUNT}" aria-label="Aumentar questões feitas">+</button>
                 </div>
               </div>
               <div class="quiz">
@@ -4508,7 +4511,7 @@ window.PLAN_DATA = {
                   <button data-action="quiz-minus" data-key="${key}" data-target="${maxAcertos}" aria-label="Diminuir um acerto">−</button>
                   <span class="quiz-num">
                     <input class="quiz-input" type="number" inputmode="numeric" min="0" max="${maxAcertos}" value="${quiz == null ? '' : quiz}" placeholder="—" data-count-input data-group="quiz" data-key="${key}" data-target="${maxAcertos}" aria-label="Acertos registrados neste dia">
-                    <small>/ ${maxAcertos}</small>
+                    <small>${feitas != null ? `/ ${feitas}` : `/ ${questions}`}</small>
                   </span>
                   <button data-action="quiz-plus" data-key="${key}" data-target="${maxAcertos}" aria-label="Aumentar um acerto">+</button>
                 </div>
@@ -4667,7 +4670,7 @@ window.PLAN_DATA = {
           <button class="toggle${rec.aula ? ' on' : ''}" data-action="toggle" data-key="${key}" data-part="aula" aria-pressed="${!!rec.aula}">Aula</button>
           <button class="toggle${rec.q ? ' on' : ''}" data-action="toggle" data-key="${key}" data-part="q" aria-pressed="${!!rec.q}">Questões</button>
         </div>
-        <span class="quiz-chip${chipValue == null ? ' is-empty' : ''}" title="${feitas != null ? 'Questões feitas no dia' : 'Acertos registrados'}">${chipValue == null ? '—' : `${chipValue}/${session.questions}`}</span>
+        <span class="quiz-chip${chipValue == null ? ' is-empty' : ''}" title="${feitas != null ? 'Questões feitas no dia' : 'Acertos registrados'}">${chipValue == null ? '—' : (chipValue > session.questions ? `${chipValue}` : `${chipValue}/${session.questions}`)}</span>
         <button class="icon-btn" data-action="open-day" data-date="${url}" aria-label="Abrir sessão de ${esc(session.title)}">${icon('right')}</button>
       </article>`;
   }
