@@ -877,6 +877,41 @@ h1, h2, h3, h4, p { margin-top: 0; }
   text-align: center;
 }
 .stepper small { color: var(--muted); font-size: 10px; font-weight: 400; }
+.quiz + .quiz { margin-top: 6px; }
+.quiz-num {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  min-width: 62px;
+}
+.stepper input.quiz-input {
+  width: 40px;
+  padding: 2px 3px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.stepper input.quiz-input::-webkit-outer-spin-button,
+.stepper input.quiz-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.stepper input.quiz-input:hover { border-color: var(--line); }
+.stepper input.quiz-input:focus {
+  border-color: var(--ink-2);
+  background: var(--paper);
+  outline: none;
+}
+.stepper input.quiz-input::placeholder { color: var(--muted); font-weight: 500; }
 .acc {
   padding: 3px 7px;
   border-radius: 999px;

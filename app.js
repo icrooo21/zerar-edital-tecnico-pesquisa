@@ -203,7 +203,7 @@
   /* ---------- Estado ---------- */
 
   function blankState() {
-    return { version: 2, done: {}, reviews: {}, quiz: {}, notes: {}, createdAt: Date.now(), updatedAt: Date.now() };
+    return { version: 2, done: {}, reviews: {}, quiz: {}, feitas: {}, notes: {}, createdAt: Date.now(), updatedAt: Date.now() };
   }
 
   function seedState() {
@@ -222,7 +222,7 @@
     const base = blankState();
     if (!raw || typeof raw !== 'object') return base;
     base.version = typeof raw.version === 'number' ? raw.version : 1;
-    ['done', 'reviews', 'quiz', 'notes'].forEach(group => {
+    ['done', 'reviews', 'quiz', 'feitas', 'notes'].forEach(group => {
       if (raw[group] && typeof raw[group] === 'object' && !Array.isArray(raw[group])) {
         base[group] = raw[group];
       }
@@ -248,10 +248,12 @@
     Object.keys(base.reviews).forEach(id => {
       if (typeof base.reviews[id] !== 'number') delete base.reviews[id];
     });
-    Object.keys(base.quiz).forEach(key => {
-      const value = base.quiz[key];
-      if (typeof value !== 'number' || !isFinite(value)) delete base.quiz[key];
-      else base.quiz[key] = Math.max(0, Math.round(value));
+    ['quiz', 'feitas'].forEach(group => {
+      Object.keys(base[group]).forEach(key => {
+        const value = base[group][key];
+        if (typeof value !== 'number' || !isFinite(value)) delete base[group][key];
+        else base[group][key] = Math.max(0, Math.round(value));
+      });
     });
     Object.keys(base.notes).forEach(key => {
       if (typeof base.notes[key] !== 'string') delete base.notes[key];
@@ -279,6 +281,7 @@
     state.done = swap(state.done);
     state.reviews = swap(state.reviews);
     state.quiz = swap(state.quiz);
+    state.feitas = swap(state.feitas || {});
     state.notes = swap(state.notes);
   }
 
@@ -491,6 +494,7 @@
         done: state.done,
         reviews: state.reviews,
         quiz: state.quiz,
+        feitas: state.feitas,
         notes: state.notes,
         createdAt: state.createdAt,
         updatedAt: state.updatedAt
@@ -712,9 +716,21 @@
     }
   }
 
-  function changeQuiz(key, delta, target) {
-    const current = typeof state.quiz[key] === 'number' ? state.quiz[key] : (delta > 0 ? 0 : 0);
-    state.quiz[key] = clamp(current + delta, 0, target);
+  function changeCount(group, key, delta, target) {
+    const current = typeof state[group][key] === 'number' ? state[group][key] : 0;
+    state[group][key] = clamp(current + delta, 0, target);
+    persist();
+    render();
+  }
+
+  function changeQuiz(key, delta, target) { changeCount('quiz', key, delta, target); }
+  function changeFeitas(key, delta, target) { changeCount('feitas', key, delta, target); }
+
+  /* Registro digitado direto no campo (feitas e acertos). */
+  function setCount(group, key, raw, target) {
+    const value = Math.round(Number(raw));
+    if (!isFinite(value) || value <= 0) delete state[group][key];
+    else state[group][key] = clamp(value, 0, target);
     persist();
     render();
   }
@@ -872,7 +888,10 @@
     const done = rec.aula && rec.q;
     const questions = session.questions;
     const quiz = typeof state.quiz[key] === 'number' ? state.quiz[key] : null;
-    const pct = quiz == null ? null : Math.round((quiz / questions) * 100);
+    const feitas = typeof state.feitas[key] === 'number' ? state.feitas[key] : null;
+    const maxAcertos = feitas != null ? feitas : questions;
+    const pctBase = feitas != null && feitas > 0 ? feitas : questions;
+    const pct = quiz == null ? null : Math.min(100, Math.round((quiz / pctBase) * 100));
     const accClass = pct == null ? '' : pct >= 70 ? '' : pct >= 50 ? 'mid' : 'low';
     const dayLabel = DAYS.find(d => d.key === dayKey).label;
     const status = done ? 'Concluída' : (rec.aula || rec.q) ? 'Em andamento' : 'Sessão de ' + dayLabel.toLowerCase();
@@ -917,13 +936,27 @@
                 <span class="block-kicker">Bloco 2 · <strong>Questões</strong></span>
                 <span class="block-time">60 min</span>
               </div>
-              <p class="q-copy">Resolva ${questions} questões deste tema sem consultar. Depois corrija e registre os acertos.</p>
+              <p class="q-copy">Resolva ${questions} questões deste tema sem consultar. Depois corrija e registre quantas você fez e quantos acertou.</p>
+              <div class="quiz">
+                <span class="quiz-label">Feitas</span>
+                <div class="stepper">
+                  <button data-action="feitas-minus" data-key="${key}" data-target="${questions}" aria-label="Diminuir questões feitas">−</button>
+                  <span class="quiz-num">
+                    <input class="quiz-input" type="number" inputmode="numeric" min="0" max="${questions}" value="${feitas == null ? '' : feitas}" placeholder="—" data-count-input data-group="feitas" data-key="${key}" data-target="${questions}" aria-label="Questões feitas neste dia">
+                    <small>/ ${questions}</small>
+                  </span>
+                  <button data-action="feitas-plus" data-key="${key}" data-target="${questions}" aria-label="Aumentar questões feitas">+</button>
+                </div>
+              </div>
               <div class="quiz">
                 <span class="quiz-label">Acertos</span>
                 <div class="stepper">
-                  <button data-action="quiz-minus" data-key="${key}" data-target="${questions}" aria-label="Diminuir um acerto">−</button>
-                  <strong>${quiz == null ? '—' : quiz}<small>/ ${questions}</small></strong>
-                  <button data-action="quiz-plus" data-key="${key}" data-target="${questions}" aria-label="Aumentar um acerto">+</button>
+                  <button data-action="quiz-minus" data-key="${key}" data-target="${maxAcertos}" aria-label="Diminuir um acerto">−</button>
+                  <span class="quiz-num">
+                    <input class="quiz-input" type="number" inputmode="numeric" min="0" max="${maxAcertos}" value="${quiz == null ? '' : quiz}" placeholder="—" data-count-input data-group="quiz" data-key="${key}" data-target="${maxAcertos}" aria-label="Acertos registrados neste dia">
+                    <small>/ ${maxAcertos}</small>
+                  </span>
+                  <button data-action="quiz-plus" data-key="${key}" data-target="${maxAcertos}" aria-label="Aumentar um acerto">+</button>
                 </div>
                 ${pct == null ? '' : `<span class="acc ${accClass}">${pct}%</span>`}
               </div>
@@ -1063,6 +1096,8 @@
     const isToday = isoOf(date) === todayISO();
     const done = rec.aula && rec.q;
     const quiz = typeof state.quiz[key] === 'number' ? state.quiz[key] : null;
+    const feitas = typeof state.feitas[key] === 'number' ? state.feitas[key] : null;
+    const chipValue = feitas != null ? feitas : quiz;
     const url = isoOf(date);
 
     return `
@@ -1078,7 +1113,7 @@
           <button class="toggle${rec.aula ? ' on' : ''}" data-action="toggle" data-key="${key}" data-part="aula" aria-pressed="${!!rec.aula}">Aula</button>
           <button class="toggle${rec.q ? ' on' : ''}" data-action="toggle" data-key="${key}" data-part="q" aria-pressed="${!!rec.q}">Questões</button>
         </div>
-        <span class="quiz-chip${quiz == null ? ' is-empty' : ''}" title="Acertos registrados">${quiz == null ? '—' : `${quiz}/${session.questions}`}</span>
+        <span class="quiz-chip${chipValue == null ? ' is-empty' : ''}" title="${feitas != null ? 'Questões feitas no dia' : 'Acertos registrados'}">${chipValue == null ? '—' : `${chipValue}/${session.questions}`}</span>
         <button class="icon-btn" data-action="open-day" data-date="${url}" aria-label="Abrir sessão de ${esc(session.title)}">${icon('right')}</button>
       </article>`;
   }
@@ -1726,6 +1761,12 @@
       case 'quiz-plus':
         changeQuiz(key, 1, Number(target.dataset.target));
         break;
+      case 'feitas-minus':
+        changeFeitas(key, -1, Number(target.dataset.target));
+        break;
+      case 'feitas-plus':
+        changeFeitas(key, 1, Number(target.dataset.target));
+        break;
       case 'theme-toggle':
         applyTheme(theme === 'dark' ? 'light' : 'dark', true);
         break;
@@ -1829,6 +1870,11 @@
   });
 
   document.addEventListener('change', event => {
+    const counter = event.target.closest('[data-count-input]');
+    if (counter) {
+      setCount(counter.dataset.group, counter.dataset.key, counter.value, Number(counter.dataset.target));
+      return;
+    }
     if (event.target.matches('[data-autosync]') && credentials) {
       credentials.autoSync = event.target.checked;
       saveCredentials();
